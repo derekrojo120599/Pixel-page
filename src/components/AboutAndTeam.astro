@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import member1 from '../assets/team/member-1.jpg';
+import member2 from '../assets/team/member-2.jpg';
+import member3 from '../assets/team/member-3.jpg';
+import member4 from '../assets/team/member-4.jpg';
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].about;
+const portraits = [member1, member2, member3, member4];
+---
+
+<section class="about surface-violet diag-top-dark" id="about">
+  <div class="bd-layer" aria-hidden="true">
+    <div class="bd-rings"></div>
+    <div class="bd-grain"></div>
+  </div>
+
+  <div class="container">
+    <div class="about-top">
+      <div class="about-intro">
+        <h2 class="display-lg" data-lines>
+          <span class="line-mask"><span class="line-reveal w-thin-italic">{locale === 'es' ? 'Criterio humano.' : 'Human taste.'}</span></span>
+          <span class="line-mask"><span class="line-reveal w-strong c-cyan">{locale === 'es' ? 'Velocidad con IA.' : 'AI velocity.'}</span></span>
+        </h2>
+        <p>{t.lead}</p>
+      </div>
+
+      <div class="pillars" data-stagger>
+        {t.pillars.map((pillar) => (
+          <div class="pillar" data-stagger-item>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="team-block">
+      <h3 class="team-heading" data-lines>
+        <span class="line-mask"><span class="line-reveal w-strong">{t.teamTitle}</span></span>
+      </h3>
+      <div class="team-grid" data-stagger>
+        {t.team.map((member, idx) => (
+          <div class="team-member" data-stagger-item>
+            <div class="avatar-frame">
+              <Image
+                src={portraits[idx]}
+                alt={`${member.name} — ${member.role}`}
+                width={520}
+                class="avatar-photo"
+              />
+              <div class="avatar-scrim" aria-hidden="true"></div>
+              <span class="tabular" aria-hidden="true">0{idx + 1}</span>
+            </div>
+            <h4>{member.name}</h4>
+            <p>{member.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    padding-bottom: var(--section-y);
+  }
+
+  .about-top {
+    display: grid;
+    gap: 3rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid rgba(247, 245, 250, 0.18);
+  }
+
+  .about-intro p {
+    margin-top: 1.4rem;
+    font-size: 1.0625rem;
+    color: rgba(247, 245, 250, 0.85);
+  }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pillar {
+    padding-block: 1.6rem;
+    border-top: 1px solid rgba(247, 245, 250, 0.18);
+  }
+
+  .pillar:last-child {
+    border-bottom: 1px solid rgba(247, 245, 250, 0.18);
+  }
+
+  .pillar h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pixel-cyan);
+  }
+
+  .pillar p {
+    margin-top: 0.45rem;
+    color: rgba(247, 245, 250, 0.84);
+  }
+
+  .team-block {
+    padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  .team-heading {
+    font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+    margin-bottom: 2.25rem;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.65rem;
+  }
+
+  .team-member {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .avatar-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-md);
+    background: var(--pixel-violet-deep);
+    border: 1px solid rgba(247, 245, 250, 0.22);
+    margin-bottom: 0.7rem;
+    transition: transform var(--dur-mid) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .avatar-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 720ms var(--ease-out-expo);
+  }
+
+  .avatar-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(34, 5, 54, 0.78) 0%, transparent 42%);
+    pointer-events: none;
+  }
+
+  .team-member:hover .avatar-frame {
+    transform: translateY(-5px);
+    border-color: var(--pixel-cyan);
+  }
+
+  .team-member:hover .avatar-photo {
+    transform: scale(1.05);
+  }
+
+  .avatar-frame span {
+    position: absolute;
+    left: 1.1rem;
+    bottom: 0.9rem;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--pixel-cyan);
+  }
+
+  .team-member h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .team-member p {
+    font-size: 0.9rem;
+    color: rgba(247, 245, 250, 0.76);
+  }
+
+  @media (min-width: 960px) {
+    .about-top {
+      grid-template-columns: 5fr 7fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+  }
+</style>

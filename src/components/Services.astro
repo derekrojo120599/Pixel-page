@@ -1,0 +1,378 @@
+---
+import { Image } from 'astro:assets';
+import imgBrand from '../assets/showcase/case-5.jpg';
+import imgDesign from '../assets/showcase/case-4.jpg';
+import imgMobile from '../assets/showcase/case-2.jpg';
+import imgAi from '../assets/showcase/case-3.jpg';
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].services;
+
+const stageImages = [imgBrand, imgDesign, imgMobile, imgAi];
+
+const icons = [
+  'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  'M4 5h16v14H4z M4 9h16 M9 9v10',
+  'M16 18l6-6-6-6M8 6l-6 6 6 6',
+  'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1m-8.6 8.6l-2.1 2.1',
+];
+
+const marqueeItems =
+  locale === 'es'
+    ? ['Branding', 'Identidad Visual', 'Web & Mobile', 'IA Generativa', 'Social Media', 'Sistemas de Diseño']
+    : ['Branding', 'Visual Identity', 'Web & Mobile', 'Applied AI', 'Social Media', 'Design Systems'];
+---
+
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
+      <span class={`marquee-word ${i % 2 === 1 ? 'is-italic' : ''}`}>
+        {item}
+        <span class="marquee-dot">·</span>
+      </span>
+    ))}
+  </div>
+</div>
+
+<section class="services surface-light" id="services">
+  <div class="container services-grid">
+    <div class="services-aside">
+      <h2 class="display-lg section-heading" data-lines>
+        <span class="line-mask"><span class="line-reveal w-strong c-violet">{locale === 'es' ? 'Todo tu' : 'Your entire'}</span></span>
+        <span class="line-mask"><span class="line-reveal w-thin-italic c-muted-light">{locale === 'es' ? 'ecosistema' : 'digital'}</span></span>
+        <span class="line-mask"><span class="line-reveal w-strong">{locale === 'es' ? 'bajo un criterio.' : 'ecosystem.'}</span></span>
+      </h2>
+      <p class="section-intro">{t.intro}</p>
+
+      <div class="service-stage" aria-hidden="true">
+        {t.items.map((item, idx) => (
+          <div class={`stage-panel ${idx === 0 ? 'is-active' : ''}`} data-stage={idx}>
+            <Image
+              src={stageImages[idx]}
+              alt=""
+              width={720}
+              class="stage-photo"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+            />
+            <div class="stage-scrim"></div>
+            <div class="stage-overlay">
+              <span class="stage-num tabular">0{idx + 1}</span>
+              <div class="stage-label">
+                <strong>{item.title}</strong>
+                <span>{item.tags.join(' · ')}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="services-list" data-stagger>
+      {t.items.map((item, idx) => (
+        <article
+          class={`service-row ${idx === 0 ? 'is-active' : ''}`}
+          data-service-index={idx}
+          tabindex="0"
+          data-stagger-item
+        >
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d={icons[idx]} />
+            </svg>
+          </div>
+          <div class="service-body">
+            <div class="service-head">
+              <h3>{item.title}</h3>
+              <span class="service-idx tabular">0{idx + 1}</span>
+            </div>
+            <p>{item.desc}</p>
+            <ul class="service-tags">
+              {item.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const rows = document.querySelectorAll('[data-service-index]');
+  const panels = document.querySelectorAll('[data-stage]');
+
+  const activate = (idx) => {
+    rows.forEach((r) => r.classList.toggle('is-active', r.getAttribute('data-service-index') === idx));
+    panels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-stage') === idx));
+  };
+
+  rows.forEach((row) => {
+    const idx = row.getAttribute('data-service-index');
+    row.addEventListener('mouseenter', () => activate(idx));
+    row.addEventListener('focus', () => activate(idx));
+  });
+</script>
+
+<style>
+  .marquee-band {
+    background: var(--pixel-violet);
+    color: var(--fg-on-dark);
+    border-block: 1px solid rgba(23, 206, 201, 0.3);
+    overflow: hidden;
+    padding-block: 1rem;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    animation: marquee-scroll 28s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-word {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .marquee-word.is-italic {
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pixel-cyan);
+  }
+
+  .marquee-dot {
+    color: var(--pixel-cyan);
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-33.333%); }
+  }
+
+  .services {
+    padding-block: var(--section-y);
+  }
+
+  .services-grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .section-intro {
+    margin-top: 1.4rem;
+    font-size: 1.05rem;
+    color: var(--fg-on-light-muted);
+  }
+
+  .service-stage {
+    display: none;
+    position: relative;
+    margin-top: 2rem;
+    aspect-ratio: 4 / 3.8;
+    max-height: 360px;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-dark);
+    box-shadow: 0 28px 56px -18px rgba(60, 11, 95, 0.38);
+  }
+
+  .stage-panel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+    transition:
+      opacity 600ms var(--ease-out-expo),
+      transform 750ms var(--ease-out-expo);
+  }
+
+  .stage-panel.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .stage-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stage-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(11, 11, 11, 0.92) 0%,
+      rgba(11, 11, 11, 0.35) 55%,
+      rgba(11, 11, 11, 0.45) 100%
+    );
+  }
+
+  .stage-overlay {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--fg-on-dark);
+  }
+
+  .stage-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(23, 206, 201, 0.65);
+  }
+
+  .stage-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .stage-label strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .stage-label span {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1.25rem;
+    padding-block: 2.1rem;
+    padding-inline: 1.15rem;
+    border-top: 1px solid var(--border-on-light);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .service-row:last-child {
+    border-bottom: 1px solid var(--border-on-light);
+  }
+
+  .service-row.is-active {
+    background-color: rgba(60, 11, 95, 0.055);
+    transform: translateX(8px);
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--pixel-violet);
+    color: var(--pixel-cyan);
+    display: grid;
+    place-items: center;
+    transition: transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .service-row.is-active .service-icon {
+    transform: scale(1.08);
+  }
+
+  .service-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .service-idx {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--pixel-violet);
+    opacity: 0.4;
+  }
+
+  .service-row.is-active .service-idx {
+    opacity: 1;
+  }
+
+  .service-body h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--fg-on-light);
+  }
+
+  .service-body p {
+    margin-top: 0.6rem;
+    color: var(--fg-on-light-muted);
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+
+  .service-tags li {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-light);
+    color: var(--pixel-violet);
+  }
+
+  @media (min-width: 960px) {
+    .services-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+
+    .services-aside {
+      position: sticky;
+      top: 5.75rem;
+    }
+
+    .service-stage {
+      display: block;
+    }
+  }
+</style>

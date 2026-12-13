@@ -1,0 +1,158 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].process;
+---
+
+<section class="process surface-light diag-top-light" id="process">
+  <div class="container">
+    <h2 class="display-lg process-heading" data-lines>
+      <span class="line-mask"><span class="line-reveal w-thin-italic c-muted-light">{locale === 'es' ? 'Cómo' : 'How we'}</span></span>
+      <span class="line-mask"><span class="line-reveal w-strong c-violet">{locale === 'es' ? 'trabajamos.' : 'build.'}</span></span>
+    </h2>
+
+    <ol class="steps-grid" data-stagger>
+      {t.steps.map((step) => (
+        <li class="step-item" data-stagger-item>
+          <span class="step-num tabular">{step.num}</span>
+          <h3>{step.title}</h3>
+          <p>{step.desc}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="testimonials-block">
+      <h3 class="testimonials-heading" data-lines>
+        <span class="line-mask"><span class="line-reveal w-strong">{t.testimonialsTitle}</span></span>
+      </h3>
+      <div class="testimonials-grid" data-stagger>
+        {t.testimonials.map((item) => (
+          <blockquote class="quote-item" data-stagger-item>
+            <p>“{item.quote}”</p>
+            <footer>
+              <strong>{item.author}</strong>
+              <span>{item.role}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    padding-bottom: var(--section-y);
+  }
+
+  .process-heading {
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  }
+
+  .steps-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--border-on-light);
+  }
+
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.35rem;
+    border-top: 2px solid var(--pixel-violet);
+    transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .step-item:hover {
+    border-top-color: var(--pixel-cyan);
+    transform: translateY(-3px);
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--pixel-violet);
+  }
+
+  .step-item h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--fg-on-light);
+  }
+
+  .step-item p {
+    color: var(--fg-on-light-muted);
+    font-size: 0.95rem;
+  }
+
+  .testimonials-block {
+    padding-top: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  .testimonials-heading {
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    color: var(--fg-on-light);
+    margin-bottom: 2rem;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .quote-item {
+    margin: 0;
+    padding: 1.85rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-on-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .quote-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--pixel-violet);
+  }
+
+  .quote-item p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--fg-on-light);
+  }
+
+  .quote-item footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .quote-item strong {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--pixel-violet);
+  }
+
+  .quote-item span {
+    font-size: 0.82rem;
+    color: var(--fg-on-light-subtle);
+  }
+</style>

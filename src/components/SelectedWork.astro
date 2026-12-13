@@ -1,0 +1,334 @@
+---
+import { Image } from 'astro:assets';
+import case1 from '../assets/showcase/case-1.jpg';
+import case2 from '../assets/showcase/case-2.jpg';
+import case3 from '../assets/showcase/case-3.jpg';
+import case4 from '../assets/showcase/case-4.jpg';
+import case5 from '../assets/showcase/case-5.jpg';
+import type { Locale } from '../i18n/translations';
+import { translations, WHATSAPP_URL_ES, WHATSAPP_URL_EN } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].work;
+const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
+const bridgeText =
+  locale === 'es'
+    ? '¿Te gusta lo que ves? · Construyamos tu marca'
+    : 'Like what you see? · Let’s craft your brand';
+
+const caseImages = [case1, case2, case3, case4, case5];
+---
+
+<section class="bridge surface-cyan" aria-hidden="true">
+  <div class="bd-layer">
+    <div class="bd-grain"></div>
+  </div>
+  <div class="bridge-track" data-scrub-marquee>
+    {[0, 1, 2, 3, 4, 5].map(() => (
+      <span class="bridge-item">
+        {bridgeText}
+        <span class="bridge-dot"></span>
+      </span>
+    ))}
+  </div>
+</section>
+
+<section class="work surface-dark diag-top-dark" id="work">
+  <div class="bd-layer" aria-hidden="true">
+    <div class="bd-halftone"></div>
+    <div class="bd-grain"></div>
+  </div>
+
+  <div class="container">
+    <div class="work-header">
+      <h2 class="display-lg" data-lines>
+        <span class="line-mask"><span class="line-reveal w-strong">{locale === 'es' ? 'Trabajo que' : 'Selected'}</span></span>
+        <span class="line-mask"><span class="line-reveal w-thin-italic c-cyan">{locale === 'es' ? 'habla por sí solo.' : 'case studies.'}</span></span>
+      </h2>
+      <p>{t.subtitle}</p>
+    </div>
+
+    <div class="work-grid" data-stagger>
+      {t.cases.map((item, index) => (
+        <article class={`work-item ${index === 0 ? 'work-featured' : ''}`} data-stagger-item>
+          <div class="work-visual">
+            <Image
+              src={caseImages[index]}
+              alt={`${item.client} — ${item.title}`}
+              width={index === 0 ? 1100 : 820}
+              class="work-photo"
+            />
+            <div class="work-scrim" aria-hidden="true"></div>
+            <div class="work-sweep" aria-hidden="true"></div>
+            <span class="work-index tabular" aria-hidden="true">0{index + 1}</span>
+            <span class="hover-badge" aria-hidden="true">{locale === 'es' ? 'VER CASO ↗' : 'VIEW CASE ↗'}</span>
+          </div>
+
+          <div class="work-meta">
+            <div class="work-top">
+              <span class="work-client">{item.client}</span>
+              <span class="work-year tabular">{item.year}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <div class="work-bottom">
+              <span class="work-scope">{item.scope}</span>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="work-link">
+                <span>{t.viewCase}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bridge {
+    padding-top: 1.5rem;
+    padding-bottom: calc(1.5rem + 3.5vw);
+    white-space: nowrap;
+    border-top: 1px solid rgba(7, 41, 40, 0.2);
+  }
+
+  .bridge-track {
+    display: inline-flex;
+    align-items: center;
+    will-change: transform;
+  }
+
+  .bridge-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin-right: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .bridge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: var(--pixel-cyan-ink);
+  }
+
+  .work {
+    padding-bottom: var(--section-y);
+  }
+
+  .work-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
+  }
+
+  .work-header p {
+    color: var(--fg-on-dark-muted);
+    font-size: 1.0625rem;
+  }
+
+  .work-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .work-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-on-dark);
+    background: var(--bg-dark-elevated);
+    transition:
+      border-color var(--dur-fast) var(--ease-out-expo),
+      transform var(--dur-mid) var(--ease-out-expo);
+  }
+
+  .work-item:hover {
+    border-color: var(--pixel-cyan);
+    transform: translateY(-5px);
+  }
+
+  .work-visual {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    border: 1px solid var(--border-on-dark);
+  }
+
+  .work-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 720ms var(--ease-out-expo);
+  }
+
+  .work-item:hover .work-photo {
+    transform: scale(1.06);
+  }
+
+  .work-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 11, 11, 0.72) 0%, transparent 45%);
+    pointer-events: none;
+  }
+
+  .work-sweep {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.1) 50%, transparent 65%);
+    transform: translateX(-110%);
+    transition: transform 820ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+
+  .work-item:hover .work-sweep {
+    transform: translateX(110%);
+  }
+
+  .work-index {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 0.85rem;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: rgba(23, 206, 201, 0.78);
+    line-height: 1;
+  }
+
+  .hover-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.38rem 0.78rem;
+    border-radius: var(--radius-pill);
+    background: var(--pixel-cyan);
+    color: var(--pixel-cyan-ink);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 320ms var(--ease-out-expo), transform 320ms var(--ease-out-expo);
+  }
+
+  .work-item:hover .hover-badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .work-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .work-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .work-year {
+    color: var(--fg-on-dark-subtle);
+  }
+
+  .work-meta h3 {
+    font-size: 1.38rem;
+    font-weight: 700;
+    line-height: 1.22;
+  }
+
+  .work-meta p {
+    color: var(--fg-on-dark-muted);
+    font-size: 0.95rem;
+  }
+
+  .work-bottom {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-on-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .work-scope {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--fg-on-dark-subtle);
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pixel-cyan);
+    text-decoration: none;
+  }
+
+  .work-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 860px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .work-featured .work-visual {
+      aspect-ratio: 16 / 10;
+    }
+
+    .work-featured h3 {
+      font-size: 1.85rem;
+    }
+  }
+</style>
