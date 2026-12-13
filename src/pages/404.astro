@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+---
+
+<Layout
+  title="404 — PIXEL Agencia Creativa"
+  description="Page not found — PIXEL Agencia Creativa."
+  locale="es"
+>
+  <Navbar locale="es" />
+  <main class="not-found surface-dark">
+    <div class="bd-layer" aria-hidden="true">
+      <div class="bd-rings"></div>
+      <div class="bd-grain"></div>
+    </div>
+    <div class="container nf-inner">
+      <span class="nf-code tabular">404</span>
+      <h1 class="display-lg">
+        <span class="w-strong">Página</span>{' '}
+        <span class="w-thin-italic c-cyan">no encontrada.</span>
+      </h1>
+      <p>La ruta que buscas no existe o fue movida. Vuelve al inicio para explorar Pixel.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Volver al inicio (ES)</a>
+        <a href="/en/" class="btn btn-outline-dark">Go Home (EN)</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .not-found {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: 6rem;
+  }
+
+  .nf-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .nf-code {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--pixel-cyan);
+  }
+
+  .nf-inner p {
+    color: var(--fg-on-dark-muted);
+    font-size: 1.05rem;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 0.5rem;
+  }
+</style>
