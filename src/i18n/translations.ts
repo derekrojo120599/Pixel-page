@@ -1,9 +1,9 @@
 export type Locale = 'es' | 'en';
 
 export const WHATSAPP_URL_ES =
-  'https://wa.me/584120000000?text=Hola%20Pixel%2C%20quiero%20cotizar%20un%20proyecto.';
+  'https://wa.me/584120686347?text=Hola%20Pixel%2C%20quiero%20cotizar%20un%20proyecto.';
 export const WHATSAPP_URL_EN =
-  'https://wa.me/584120000000?text=Hi%20Pixel%2C%20I%20would%20like%20to%20start%20a%20project.';
+  'https://wa.me/584120686347?text=Hi%20Pixel%2C%20I%20would%20like%20to%20start%20a%20project.';
 
 export const translations = {
   es: {
