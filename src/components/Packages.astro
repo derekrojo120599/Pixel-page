@@ -1,0 +1,259 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations, WHATSAPP_URL_ES, WHATSAPP_URL_EN } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].packages;
+const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
+---
+
+<section class="packages surface-light diag-top-light" id="packages">
+  <div class="container">
+    <div class="packages-header">
+      <h2 class="display-lg" data-lines>
+        <span class="line-mask"><span class="line-reveal w-strong c-violet">{t.titleLead}</span></span>
+        <span class="line-mask"><span class="line-reveal w-thin-italic c-muted-light">{t.titleLight}</span></span>
+        <span class="line-mask"><span class="line-reveal w-strong">{t.titleEnd}</span></span>
+      </h2>
+      <p class="packages-sub">{t.subtitle}</p>
+    </div>
+
+    <div class="tiers-grid" data-stagger>
+      {t.tiers.map((tier) => (
+        <article class={`tier-card ${tier.featured ? 'is-featured' : ''}`} data-stagger-item>
+          <div class="tier-top">
+            <span class="tier-tag">{tier.tag}</span>
+            {tier.featured && <span class="tier-badge">{t.popularBadge}</span>}
+          </div>
+
+          <h3>{tier.name}</h3>
+          <div class="tier-time tabular">{tier.timeline}</div>
+          <p class="tier-ideal">{tier.ideal}</p>
+
+          <ul class="tier-list">
+            {tier.features.map((feat) => (
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={`${whatsappBase}%20(${encodeURIComponent(tier.name)})`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`btn ${tier.featured ? 'btn-primary' : 'btn-dark'} tier-btn`}
+          >
+            <span>{t.ctaBtn}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="ai-callout" data-stagger>
+      <div class="ai-callout-copy" data-stagger-item>
+        <h3>{t.aiBannerTitle}</h3>
+        <p>{t.aiBannerSub}</p>
+      </div>
+      <a
+        href={`${whatsappBase}%20(IA%20a%20medida)`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+        data-stagger-item
+      >
+        <span>{t.aiBannerBtn}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .packages {
+    padding-bottom: var(--section-y);
+  }
+
+  .packages-header {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .packages-sub {
+    color: var(--fg-on-light-muted);
+    font-size: 1.05rem;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .tier-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-on-light);
+    color: var(--fg-on-light);
+    transition: transform var(--dur-mid) var(--ease-out-expo), border-color var(--dur-fast) ease;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pixel-violet);
+  }
+
+  .tier-card.is-featured {
+    background: var(--bg-dark);
+    color: var(--fg-on-dark);
+    border-color: var(--pixel-cyan);
+    box-shadow: 0 26px 48px -20px rgba(60, 11, 95, 0.45);
+  }
+
+  .tier-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tier-tag {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pixel-violet);
+  }
+
+  .tier-card.is-featured .tier-tag {
+    color: var(--pixel-cyan);
+  }
+
+  .tier-badge {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--pixel-cyan);
+    color: var(--pixel-cyan-ink);
+  }
+
+  .tier-card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .tier-time {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--pixel-violet);
+  }
+
+  .tier-card.is-featured .tier-time {
+    color: var(--pixel-cyan);
+  }
+
+  .tier-ideal {
+    font-size: 0.94rem;
+    color: var(--fg-on-light-muted);
+  }
+
+  .tier-card.is-featured .tier-ideal {
+    color: var(--fg-on-dark-muted);
+  }
+
+  .tier-list {
+    list-style: none;
+    padding: 1rem 0 0;
+    margin: 0;
+    border-top: 1px solid var(--border-on-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .tier-card.is-featured .tier-list {
+    border-top-color: var(--border-on-dark);
+  }
+
+  .tier-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+  }
+
+  .tier-list svg {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--pixel-violet);
+  }
+
+  .tier-card.is-featured .tier-list svg {
+    color: var(--pixel-cyan);
+  }
+
+  .tier-btn {
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  .ai-callout {
+    margin-top: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-md);
+    background: var(--pixel-violet);
+    color: var(--fg-on-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .ai-callout-copy h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .ai-callout-copy p {
+    margin-top: 0.35rem;
+    color: rgba(247, 245, 250, 0.82);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 960px) {
+    .packages-header {
+      grid-template-columns: 1.3fr 0.9fr;
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .ai-callout {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+</style>

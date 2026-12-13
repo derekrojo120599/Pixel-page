@@ -11,20 +11,22 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale].nav;
 const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
+const base = t.homeHref;
 ---
 
 <header class="site-header">
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="container header-inner">
-    <a href={t.homeHref} class="brand-link" aria-label="PIXEL Agencia Creativa">
+    <a href={base} class="brand-link" aria-label="PIXEL Agencia Creativa">
       <Image src={logoWhite} alt="PIXEL Agencia Creativa" height={34} class="brand-logo" loading="eager" />
     </a>
 
     <nav class="nav-desktop" aria-label={locale === 'es' ? 'Navegación principal' : 'Primary navigation'}>
-      <a href="#services" data-label={t.services}><span>{t.services}</span></a>
-      <a href="#work" data-label={t.work}><span>{t.work}</span></a>
-      <a href="#about" data-label={t.about}><span>{t.about}</span></a>
-      <a href="#faq" data-label={t.faq}><span>{t.faq}</span></a>
+      <a href={`${base}#services`} data-label={t.services}><span>{t.services}</span></a>
+      <a href={`${base}#work`} data-label={t.work}><span>{t.work}</span></a>
+      <a href={`${base}#packages`} data-label={t.packages}><span>{t.packages}</span></a>
+      <a href={`${base}#about`} data-label={t.about}><span>{t.about}</span></a>
+      <a href={`${base}#faq`} data-label={t.faq}><span>{t.faq}</span></a>
     </nav>
 
     <div class="header-actions">
@@ -54,10 +56,11 @@ const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
 
   <div id="mobile-menu" class="mobile-drawer" hidden>
     <nav class="mobile-nav">
-      <a href="#services">{t.services}</a>
-      <a href="#work">{t.work}</a>
-      <a href="#about">{t.about}</a>
-      <a href="#faq">{t.faq}</a>
+      <a href={`${base}#services`}>{t.services}</a>
+      <a href={`${base}#work`}>{t.work}</a>
+      <a href={`${base}#packages`}>{t.packages}</a>
+      <a href={`${base}#about`}>{t.about}</a>
+      <a href={`${base}#faq`}>{t.faq}</a>
       <a href={t.langHref} class="mobile-lang">{locale === 'es' ? 'English (EN)' : 'Español (ES)'}</a>
     </nav>
   </div>
@@ -141,10 +144,9 @@ const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
   .nav-desktop {
     display: none;
     align-items: center;
-    gap: 2.2rem;
+    gap: 2rem;
   }
 
-  /* Kinetic rolling-link hover like emelab.studio */
   .nav-desktop a {
     position: relative;
     overflow: hidden;
@@ -248,7 +250,7 @@ const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
     border-top: 1px solid var(--border-on-dark);
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     .nav-desktop {
       display: flex;
     }

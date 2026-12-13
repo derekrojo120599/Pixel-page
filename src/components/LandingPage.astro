@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
+import ClientTrust from '../components/ClientTrust.astro';
 import Services from '../components/Services.astro';
 import SelectedWork from '../components/SelectedWork.astro';
+import Packages from '../components/Packages.astro';
 import AboutAndTeam from '../components/AboutAndTeam.astro';
 import ProcessAndTestimonials from '../components/ProcessAndTestimonials.astro';
 import FaqAndFooter from '../components/FaqAndFooter.astro';
@@ -21,8 +23,10 @@ const meta = translations[locale].meta;
   <Navbar locale={locale} />
   <main>
     <Hero locale={locale} />
+    <ClientTrust locale={locale} />
     <Services locale={locale} />
     <SelectedWork locale={locale} />
+    <Packages locale={locale} />
     <AboutAndTeam locale={locale} />
     <ProcessAndTestimonials locale={locale} />
   </main>

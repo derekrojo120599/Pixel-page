@@ -2,7 +2,13 @@
 import { Image } from 'astro:assets';
 import logoWhite from '../assets/brand/Recurso 5.png';
 import type { Locale } from '../i18n/translations';
-import { translations, WHATSAPP_URL_ES, WHATSAPP_URL_EN } from '../i18n/translations';
+import {
+  translations,
+  WHATSAPP_URL_ES,
+  WHATSAPP_URL_EN,
+  WHATSAPP_NUMBER_DISPLAY,
+  EMAIL_ADDRESS,
+} from '../i18n/translations';
 
 interface Props {
   locale: Locale;
@@ -12,6 +18,7 @@ const { locale } = Astro.props;
 const faq = translations[locale].faq;
 const footer = translations[locale].footer;
 const nav = translations[locale].nav;
+const base = nav.homeHref;
 const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
 const year = new Date().getFullYear();
 ---
@@ -44,7 +51,7 @@ const year = new Date().getFullYear();
   </div>
 </section>
 
-<footer class="site-footer surface-dark">
+<footer class="site-footer surface-dark" id="contact">
   <div class="bd-layer" aria-hidden="true">
     <div class="bd-rings"></div>
     <div class="bd-grain"></div>
@@ -58,18 +65,47 @@ const year = new Date().getFullYear();
           <span class="line-mask"><span class="line-reveal w-thin-italic c-cyan">{locale === 'es' ? 'tu próxima marca.' : 'what’s next.'}</span></span>
         </h2>
         <p>{footer.ctaSub}</p>
+        <div class="cta-direct">
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>{footer.ctaBtn}</span>
+          </a>
+          <a href={`mailto:${EMAIL_ADDRESS}`} class="direct-mail">{EMAIL_ADDRESS}</a>
+        </div>
       </div>
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
-        <span>{footer.ctaBtn}</span>
-      </a>
+
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="quick-form"
+        id="pixel-contact-form"
+        data-sending={footer.formSending}
+        data-success={footer.formSuccess}
+        data-error={footer.formError}
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="locale" value={locale} />
+        <p hidden>
+          <label>Do not fill: <input name="bot-field" /></label>
+        </p>
+
+        <h3>{footer.formTitle}</h3>
+        <input type="text" name="name" required placeholder={footer.formName} aria-label={footer.formName} />
+        <input type="email" name="email" required placeholder={footer.formEmail} aria-label={footer.formEmail} />
+        <textarea name="message" rows="3" required placeholder={footer.formNeed} aria-label={footer.formNeed}></textarea>
+        <button type="submit" class="btn btn-outline-dark form-submit">{footer.formSubmit}</button>
+        <p class="form-status" id="pixel-form-status" aria-live="polite"></p>
+      </form>
     </div>
 
     <div class="footer-bottom">
       <div class="footer-brand">
         <Image src={logoWhite} alt="PIXEL Agencia Creativa" height={34} class="footer-logo" />
+        <p class="footer-coverage">{footer.coverage}</p>
         <p class="footer-copy">© <span class="tabular">{year}</span> {footer.rights}</p>
       </div>
 
@@ -77,23 +113,69 @@ const year = new Date().getFullYear();
         <div>
           <h3>{footer.linksLabel}</h3>
           <ul>
-            <li><a href="#services">{nav.services}</a></li>
-            <li><a href="#work">{nav.work}</a></li>
-            <li><a href="#about">{nav.about}</a></li>
-            <li><a href="#faq">{nav.faq}</a></li>
+            <li><a href={`${base}#services`}>{nav.services}</a></li>
+            <li><a href={`${base}#work`}>{nav.work}</a></li>
+            <li><a href={`${base}#packages`}>{nav.packages}</a></li>
+            <li><a href={`${base}#about`}>{nav.about}</a></li>
+            <li><a href={`${base}#faq`}>{nav.faq}</a></li>
           </ul>
         </div>
         <div>
           <h3>{footer.contactLabel}</h3>
           <ul>
-            <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="tabular">WhatsApp · {WHATSAPP_NUMBER_DISPLAY}</a></li>
+            <li><a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a></li>
             <li><a href={nav.langHref}>{locale === 'es' ? 'English (EN)' : 'Español (ES)'}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>{footer.socialLabel}</h3>
+          <ul class="social-list">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  const form = document.getElementById('pixel-contact-form');
+  const statusEl = document.getElementById('pixel-form-status');
+  if (form && statusEl) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.form-submit');
+      const prevText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.setAttribute('disabled', 'true');
+        submitBtn.textContent = form.getAttribute('data-sending') || 'Sending...';
+      }
+      statusEl.textContent = '';
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        if (!res.ok) throw new Error('Network response');
+        form.reset();
+        statusEl.textContent = form.getAttribute('data-success') || '';
+        statusEl.className = 'form-status is-ok';
+      } catch {
+        statusEl.textContent = form.getAttribute('data-error') || '';
+        statusEl.className = 'form-status is-err';
+      } finally {
+        if (submitBtn) {
+          submitBtn.removeAttribute('disabled');
+          submitBtn.textContent = prevText;
+        }
+      }
+    });
+  }
+</script>
 
 <style>
   .faq-section {
@@ -158,12 +240,9 @@ const year = new Date().getFullYear();
   }
 
   .cta-banner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
     gap: 2.5rem;
-    padding: clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(2rem, 5vw, 4rem);
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--pixel-violet) 0%, var(--pixel-violet-deep) 100%);
     border: 1px solid rgba(23, 206, 201, 0.3);
@@ -172,7 +251,79 @@ const year = new Date().getFullYear();
   .cta-copy p {
     margin-top: 1.25rem;
     color: rgba(247, 245, 250, 0.85);
-    font-size: 1.0625rem;
+    font-size: 1.05rem;
+  }
+
+  .cta-direct {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .direct-mail {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--pixel-cyan);
+  }
+
+  .quick-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.65rem;
+    border-radius: var(--radius-md);
+    background: rgba(11, 11, 11, 0.55);
+    border: 1px solid rgba(247, 245, 250, 0.14);
+  }
+
+  .quick-form h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .quick-form input,
+  .quick-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-on-dark);
+    background: rgba(11, 11, 11, 0.72);
+    color: var(--fg-on-dark);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    resize: vertical;
+  }
+
+  .quick-form input::placeholder,
+  .quick-form textarea::placeholder {
+    color: rgba(247, 245, 250, 0.55);
+  }
+
+  .quick-form input:focus,
+  .quick-form textarea:focus {
+    outline: 2px solid var(--pixel-cyan);
+    border-color: transparent;
+  }
+
+  .form-submit {
+    width: 100%;
+  }
+
+  .form-status {
+    font-size: 0.88rem;
+    min-height: 1.2em;
+  }
+
+  .form-status.is-ok {
+    color: var(--pixel-cyan);
+  }
+
+  .form-status.is-err {
+    color: #ff8e96;
   }
 
   .footer-bottom {
@@ -181,7 +332,7 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--border-on-dark);
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 2.25rem;
     justify-content: space-between;
   }
 
@@ -191,16 +342,22 @@ const year = new Date().getFullYear();
     object-fit: contain;
   }
 
-  .footer-copy {
+  .footer-coverage {
     margin-top: 0.9rem;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
+    color: var(--fg-on-dark-muted);
+  }
+
+  .footer-copy {
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
     color: var(--fg-on-dark-subtle);
   }
 
   .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 3rem;
+    gap: 2.5rem 3.5rem;
   }
 
   .footer-links h3 {
@@ -239,8 +396,8 @@ const year = new Date().getFullYear();
     }
 
     .cta-banner {
-      flex-direction: row;
-      align-items: flex-end;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
     }
 
     .footer-bottom {

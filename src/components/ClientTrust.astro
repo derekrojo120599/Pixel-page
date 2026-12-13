@@ -1,0 +1,123 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].trust;
+---
+
+<section class="trust surface-dark" aria-label={t.clientsLabel}>
+  <div class="container">
+    <div class="metrics-strip" data-stagger>
+      {t.metrics.map((m) => (
+        <div class="metric-cell" data-stagger-item>
+          <strong class="tabular">{m.value}</strong>
+          <span>{m.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="clients-row">
+      <span class="clients-label">{t.clientsLabel}</span>
+      <div class="clients-logos">
+        {t.clients.map((name, idx) => (
+          <div class="client-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              {idx % 3 === 0 && <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />}
+              {idx % 3 === 1 && <circle cx="12" cy="12" r="9" />}
+              {idx % 3 === 2 && <rect x="4" y="4" width="16" height="16" rx="3" />}
+            </svg>
+            <span>{name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--border-on-dark);
+    background: #0e0c12;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem 2rem;
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border-on-dark);
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .metric-cell strong {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--pixel-cyan);
+  }
+
+  .metric-cell span {
+    font-size: 0.92rem;
+    color: var(--fg-on-dark-muted);
+    max-width: 24ch;
+  }
+
+  .clients-row {
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    justify-content: space-between;
+  }
+
+  .clients-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-on-dark-subtle);
+  }
+
+  .clients-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    align-items: center;
+  }
+
+  .client-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--fg-on-dark-muted);
+    opacity: 0.85;
+  }
+
+  .client-mark svg {
+    color: var(--pixel-cyan);
+  }
+
+  @media (min-width: 960px) {
+    .clients-row {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+</style>

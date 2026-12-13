@@ -1,0 +1,19 @@
+---
+import CaseStudyPage from '../../components/CaseStudyPage.astro';
+import { translations } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  return translations.es.work.cases.map((item, idx) => ({
+    params: { slug: item.slug },
+    props: { caseIndex: idx },
+  }));
+}
+
+interface Props {
+  caseIndex: number;
+}
+
+const { caseIndex } = Astro.props;
+---
+
+<CaseStudyPage locale="es" caseIndex={caseIndex} />

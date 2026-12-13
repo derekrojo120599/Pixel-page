@@ -6,7 +6,7 @@ import case3 from '../assets/showcase/case-3.jpg';
 import case4 from '../assets/showcase/case-4.jpg';
 import case5 from '../assets/showcase/case-5.jpg';
 import type { Locale } from '../i18n/translations';
-import { translations, WHATSAPP_URL_ES, WHATSAPP_URL_EN } from '../i18n/translations';
+import { translations } from '../i18n/translations';
 
 interface Props {
   locale: Locale;
@@ -14,13 +14,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].work;
-const whatsappUrl = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
 const bridgeText =
   locale === 'es'
     ? '¿Te gusta lo que ves? · Construyamos tu marca'
     : 'Like what you see? · Let’s craft your brand';
 
 const caseImages = [case1, case2, case3, case4, case5];
+const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
 ---
 
 <section class="bridge surface-cyan" aria-hidden="true">
@@ -55,10 +55,10 @@ const caseImages = [case1, case2, case3, case4, case5];
     <div class="work-grid" data-stagger>
       {t.cases.map((item, index) => (
         <article class={`work-item ${index === 0 ? 'work-featured' : ''}`} data-stagger-item>
-          <div class="work-visual">
+          <a href={`${caseBase}${item.slug}/`} class="work-visual" aria-label={`${item.clientName} — ${item.title}`}>
             <Image
               src={caseImages[index]}
-              alt={`${item.client} — ${item.title}`}
+              alt={`${item.clientName} — ${item.title}`}
               width={index === 0 ? 1100 : 820}
               class="work-photo"
             />
@@ -66,18 +66,21 @@ const caseImages = [case1, case2, case3, case4, case5];
             <div class="work-sweep" aria-hidden="true"></div>
             <span class="work-index tabular" aria-hidden="true">0{index + 1}</span>
             <span class="hover-badge" aria-hidden="true">{locale === 'es' ? 'VER CASO ↗' : 'VIEW CASE ↗'}</span>
-          </div>
+          </a>
 
           <div class="work-meta">
             <div class="work-top">
               <span class="work-client">{item.client}</span>
               <span class="work-year tabular">{item.year}</span>
             </div>
-            <h3>{item.title}</h3>
+            <h3>
+              <a href={`${caseBase}${item.slug}/`} class="work-title-link">{item.title}</a>
+            </h3>
             <p>{item.summary}</p>
+            <p class="work-outcome">{item.outcome}</p>
             <div class="work-bottom">
               <span class="work-scope">{item.scope}</span>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="work-link">
+              <a href={`${caseBase}${item.slug}/`} class="work-link">
                 <span>{t.viewCase}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="7" y1="17" x2="17" y2="7" />
@@ -167,6 +170,7 @@ const caseImages = [case1, case2, case3, case4, case5];
 
   .work-visual {
     position: relative;
+    display: block;
     overflow: hidden;
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-sm);
@@ -271,9 +275,23 @@ const caseImages = [case1, case2, case3, case4, case5];
     line-height: 1.22;
   }
 
+  .work-title-link {
+    text-decoration: none;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .work-title-link:hover {
+    color: var(--pixel-cyan);
+  }
+
   .work-meta p {
     color: var(--fg-on-dark-muted);
     font-size: 0.95rem;
+  }
+
+  .work-outcome {
+    font-size: 0.88rem !important;
+    color: rgba(23, 206, 201, 0.88) !important;
   }
 
   .work-bottom {

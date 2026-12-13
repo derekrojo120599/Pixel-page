@@ -1,0 +1,323 @@
+---
+import { Image } from 'astro:assets';
+import case1 from '../assets/showcase/case-1.jpg';
+import case2 from '../assets/showcase/case-2.jpg';
+import case3 from '../assets/showcase/case-3.jpg';
+import case4 from '../assets/showcase/case-4.jpg';
+import case5 from '../assets/showcase/case-5.jpg';
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import FaqAndFooter from './FaqAndFooter.astro';
+import {
+  translations,
+  type Locale,
+  WHATSAPP_URL_ES,
+  WHATSAPP_URL_EN,
+} from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  caseIndex: number;
+}
+
+const { locale, caseIndex } = Astro.props;
+const work = translations[locale].work;
+const item = work.cases[caseIndex];
+const nextIdx = (caseIndex + 1) % work.cases.length;
+const nextItem = work.cases[nextIdx];
+const caseImages = [case1, case2, case3, case4, case5];
+const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
+const homeWork = locale === 'es' ? '/#work' : '/en/#work';
+const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
+---
+
+<Layout
+  title={`${item.clientName} — PIXEL Agencia Creativa`}
+  description={item.summary}
+  locale={locale}
+>
+  <Navbar locale={locale} />
+
+  <main>
+    <section class="case-hero surface-dark">
+      <div class="bd-layer" aria-hidden="true">
+        <div class="bd-halftone"></div>
+        <div class="bd-grain"></div>
+      </div>
+
+      <div class="container case-hero-inner">
+        <a href={homeWork} class="back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>{work.backToWork}</span>
+        </a>
+
+        <div class="case-meta-row">
+          <span>{item.clientName} · {item.industry}</span>
+          <span class="tabular">{item.year}</span>
+        </div>
+
+        <h1 class="display-lg case-title">{item.title}</h1>
+        <p class="case-summary">{item.summary}</p>
+
+        <div class="case-hero-frame">
+          <Image
+            src={caseImages[caseIndex]}
+            alt={`${item.clientName} — ${item.title}`}
+            width={1440}
+            class="case-hero-img"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body surface-light diag-top-light">
+      <div class="container case-columns">
+        <div class="case-narrative">
+          <div class="narrative-block">
+            <h2>{work.labels.challenge}</h2>
+            <p>{item.challenge}</p>
+          </div>
+          <div class="narrative-block">
+            <h2>{work.labels.solution}</h2>
+            <p>{item.solution}</p>
+          </div>
+          <div class="narrative-block outcome-block">
+            <h2>{work.labels.outcome}</h2>
+            <p class="outcome-text">{item.outcome}</p>
+          </div>
+        </div>
+
+        <aside class="case-sidebar">
+          <div class="side-box">
+            <h3>{work.labels.deliverables}</h3>
+            <ul>
+              {item.deliverables.map((d) => (
+                <li>{d}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="side-box">
+            <h3>{work.labels.stack}</h3>
+            <div class="stack-pills">
+              {item.stack.map((s) => (
+                <span>{s}</span>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href={`${whatsappBase}%20(${encodeURIComponent(item.clientName)})`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary case-cta"
+          >
+            <span>{work.inquireCase}</span>
+          </a>
+
+          <a href={`${caseBase}${nextItem.slug}/`} class="next-case">
+            <span class="next-label">{work.nextProject}</span>
+            <strong>{nextItem.clientName} →</strong>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <FaqAndFooter locale={locale} />
+</Layout>
+
+<style>
+  .case-hero {
+    padding-top: 8.5rem;
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .case-hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .case-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-on-dark-muted);
+    padding-top: 0.5rem;
+  }
+
+  .case-title {
+    max-width: 18ch;
+    font-weight: 800;
+  }
+
+  .case-summary {
+    font-size: 1.15rem;
+    color: var(--fg-on-dark-muted);
+  }
+
+  .case-hero-frame {
+    margin-top: 1.25rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-on-dark);
+    aspect-ratio: 16 / 9;
+    background: var(--bg-dark-elevated);
+  }
+
+  .case-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .case-body {
+    padding-bottom: var(--section-y);
+  }
+
+  .case-columns {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .case-narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .narrative-block h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--pixel-violet);
+    margin-bottom: 0.75rem;
+  }
+
+  .narrative-block p {
+    font-size: 1.0625rem;
+    color: var(--fg-on-light-muted);
+  }
+
+  .outcome-block {
+    padding: 1.75rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-on-light);
+  }
+
+  .outcome-text {
+    font-weight: 700;
+    color: var(--fg-on-light) !important;
+  }
+
+  .case-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .side-box {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-on-light);
+  }
+
+  .side-box h3 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pixel-violet);
+    margin-bottom: 0.9rem;
+  }
+
+  .side-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    color: var(--fg-on-light-muted);
+    font-size: 0.95rem;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .stack-pills span {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-light);
+    color: var(--pixel-violet);
+  }
+
+  .case-cta {
+    width: 100%;
+  }
+
+  .next-case {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.35rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--pixel-violet);
+    color: var(--fg-on-dark);
+    text-decoration: none;
+  }
+
+  .next-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .next-case strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+
+  @media (min-width: 960px) {
+    .case-columns {
+      grid-template-columns: 7fr 4.5fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+  }
+</style>
