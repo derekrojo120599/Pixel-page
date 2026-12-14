@@ -71,6 +71,11 @@ export const translations = {
           desc: 'Flujos generativos, prototipado acelerado, automatizaciones e integraciones LLM listas para producción.',
           tags: ['AI Workflows', 'Integraciones', 'Automatización'],
         },
+        {
+          title: 'Producción Audiovisual',
+          desc: 'Videos de marca, spots, contenido para redes y cobertura de eventos: guion, rodaje y edición de punta a punta.',
+          tags: ['Video de Marca', 'Guion y Rodaje', 'Edición & Motion'],
+        },
       ],
     },
     work: {
@@ -431,6 +436,11 @@ export const translations = {
           title: 'AI-Powered Design & Dev',
           desc: 'Generative workflows, rapid prototyping, automations, and production-ready LLM integrations.',
           tags: ['AI Workflows', 'Integrations', 'Automation'],
+        },
+        {
+          title: 'Audiovisual Production',
+          desc: 'Brand films, spots, social content, and event coverage — from script and shoot to final edit.',
+          tags: ['Brand Films', 'Script & Shoot', 'Edit & Motion'],
         },
       ],
     },

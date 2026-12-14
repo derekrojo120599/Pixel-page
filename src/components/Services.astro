@@ -4,6 +4,7 @@ import imgBrand from '../assets/showcase/case-5.jpg';
 import imgDesign from '../assets/showcase/case-4.jpg';
 import imgMobile from '../assets/showcase/case-2.jpg';
 import imgAi from '../assets/showcase/case-3.jpg';
+import imgFilm from '../assets/showcase/case-1.jpg';
 import type { Locale } from '../i18n/translations';
 import { translations } from '../i18n/translations';
 
@@ -14,19 +15,20 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale].services;
 
-const stageImages = [imgBrand, imgDesign, imgMobile, imgAi];
+const stageImages = [imgBrand, imgDesign, imgMobile, imgAi, imgFilm];
 
 const icons = [
   'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
   'M4 5h16v14H4z M4 9h16 M9 9v10',
   'M16 18l6-6-6-6M8 6l-6 6 6 6',
   'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1m-8.6 8.6l-2.1 2.1',
+  'M22 8l-5 4 5 4V8z M2 6h13v12H2z',
 ];
 
 const marqueeItems =
   locale === 'es'
-    ? ['Branding', 'Identidad Visual', 'Web & Mobile', 'IA Generativa', 'Social Media', 'Sistemas de Diseño']
-    : ['Branding', 'Visual Identity', 'Web & Mobile', 'Applied AI', 'Social Media', 'Design Systems'];
+    ? ['Branding', 'Identidad Visual', 'Web & Mobile', 'IA Generativa', 'Social Media', 'Sistemas de Diseño', 'Audiovisual']
+    : ['Branding', 'Visual Identity', 'Web & Mobile', 'Applied AI', 'Social Media', 'Design Systems', 'Audiovisual'];
 ---
 
 <div class="marquee-band" aria-hidden="true">
