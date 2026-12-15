@@ -14,6 +14,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].work;
+const conceptual = translations[locale].conceptual;
 const bridgeText =
   locale === 'es'
     ? '¿Te gusta lo que ves? · Construyamos tu marca'
@@ -50,6 +51,7 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
         <span class="line-mask"><span class="line-reveal w-thin-italic c-cyan">{locale === 'es' ? 'habla por sí solo.' : 'case studies.'}</span></span>
       </h2>
       <p>{t.subtitle}</p>
+      <p class="work-note">{conceptual.note}</p>
     </div>
 
     <div class="work-grid" data-stagger>
@@ -59,7 +61,8 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
             <Image
               src={caseImages[index]}
               alt={`${item.clientName} — ${item.title}`}
-              width={index === 0 ? 1100 : 820}
+              widths={index === 0 ? [480, 760, 1100] : [380, 560, 820]}
+              sizes={index === 0 ? '(min-width: 860px) 58vw, 100vw' : '(min-width: 860px) 44vw, 100vw'}
               class="work-photo"
             />
             <div class="work-scrim" aria-hidden="true"></div>
@@ -73,6 +76,7 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
               <span class="work-client">{item.client}</span>
               <span class="work-year tabular">{item.year}</span>
             </div>
+            <span class="work-badge">{conceptual.badge}</span>
             <h3>
               <a href={`${caseBase}${item.slug}/`} class="work-title-link">{item.title}</a>
             </h3>
@@ -142,6 +146,34 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
   .work-header p {
     color: var(--fg-on-dark-muted);
     font-size: 1.0625rem;
+  }
+
+  .work-header .work-note {
+    margin-top: 0.85rem;
+    max-width: 62ch;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--fg-on-dark-subtle);
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--border-on-dark);
+  }
+
+  .work-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-top: 0.5rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-dark);
+    background: rgba(23, 206, 201, 0.08);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
   }
 
   .work-grid {

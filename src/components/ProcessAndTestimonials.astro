@@ -8,6 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].process;
+const conceptual = translations[locale].conceptual;
 ---
 
 <section class="process surface-light diag-top-light" id="process">
@@ -31,13 +32,14 @@ const t = translations[locale].process;
       <h3 class="testimonials-heading" data-lines>
         <span class="line-mask"><span class="line-reveal w-strong">{t.testimonialsTitle}</span></span>
       </h3>
+      <p class="testimonials-lead">{t.testimonialsLead}</p>
       <div class="testimonials-grid" data-stagger>
         {t.testimonials.map((item) => (
           <blockquote class="quote-item" data-stagger-item>
+            <span class="quote-badge">{conceptual.badge}</span>
             <p>“{item.quote}”</p>
             <footer>
-              <strong>{item.author}</strong>
-              <span>{item.role}</span>
+              <strong>{item.scenario}</strong>
             </footer>
           </blockquote>
         ))}
@@ -108,6 +110,31 @@ const t = translations[locale].process;
     margin-bottom: 2rem;
   }
 
+  .testimonials-lead {
+    max-width: 62ch;
+    margin-top: -1rem;
+    margin-bottom: 2rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--fg-on-light-muted);
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--border-on-light);
+  }
+
+  .quote-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.26rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-light);
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pixel-violet);
+  }
+
   .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -123,7 +150,7 @@ const t = translations[locale].process;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1.1rem;
     transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
   }
 

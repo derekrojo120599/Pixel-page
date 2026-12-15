@@ -7,6 +7,7 @@ import imgAi from '../assets/showcase/case-3.jpg';
 import imgFilm from '../assets/showcase/case-1.jpg';
 import type { Locale } from '../i18n/translations';
 import { translations } from '../i18n/translations';
+import { serviceHref } from '../i18n/services';
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].services;
+const serviceLinkLabel = locale === 'es' ? 'Ver servicio' : 'View service';
 
 const stageImages = [imgBrand, imgDesign, imgMobile, imgAi, imgFilm];
 
@@ -58,7 +60,8 @@ const marqueeItems =
             <Image
               src={stageImages[idx]}
               alt=""
-              width={720}
+              widths={[360, 540, 720]}
+              sizes="(min-width: 960px) 40vw, 100vw"
               class="stage-photo"
               loading={idx === 0 ? 'eager' : 'lazy'}
             />
@@ -90,7 +93,7 @@ const marqueeItems =
           </div>
           <div class="service-body">
             <div class="service-head">
-              <h3>{item.title}</h3>
+              <h3><a href={serviceHref(locale, item.slug)} class="service-link">{item.title}</a></h3>
               <span class="service-idx tabular">0{idx + 1}</span>
             </div>
             <p>{item.desc}</p>
@@ -99,6 +102,13 @@ const marqueeItems =
                 <li>{tag}</li>
               ))}
             </ul>
+            <a href={serviceHref(locale, item.slug)} class="service-more">
+              <span>{serviceLinkLabel}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
           </div>
         </article>
       ))}
@@ -335,6 +345,35 @@ const marqueeItems =
     color: var(--fg-on-light);
   }
 
+  .service-link {
+    text-decoration: none;
+  }
+
+  .service-link:hover {
+    color: var(--pixel-violet);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .service-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    margin-top: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pixel-violet);
+    text-decoration: none;
+  }
+
+  .service-more:hover {
+    text-decoration: underline;
+  }
+
   .service-body p {
     margin-top: 0.6rem;
     color: var(--fg-on-light-muted);
@@ -359,6 +398,13 @@ const marqueeItems =
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-on-light);
     color: var(--pixel-violet);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
   }
 
   @media (min-width: 960px) {

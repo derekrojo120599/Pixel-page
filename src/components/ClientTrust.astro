@@ -23,18 +23,14 @@ const t = translations[locale].trust;
 
     <div class="clients-row">
       <span class="clients-label">{t.clientsLabel}</span>
-      <div class="clients-logos">
-        {t.clients.map((name, idx) => (
-          <div class="client-mark">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              {idx % 3 === 0 && <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />}
-              {idx % 3 === 1 && <circle cx="12" cy="12" r="9" />}
-              {idx % 3 === 2 && <rect x="4" y="4" width="16" height="16" rx="3" />}
-            </svg>
-            <span>{name}</span>
-          </div>
+      <ul class="clients-logos">
+        {t.clients.map((client) => (
+          <li class="client-mark">
+            <span class="client-name">{client.name}</span>
+            <span class="client-country">{client.country}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </div>
 </section>
@@ -88,30 +84,41 @@ const t = translations[locale].trust;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--fg-on-dark-subtle);
+    color: var(--fg-on-dark-muted);
   }
 
   .clients-logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem 2.5rem;
-    align-items: center;
+    gap: 0.9rem 2.25rem;
+    align-items: baseline;
   }
 
   .client-mark {
     display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+
+  .client-name {
     font-family: var(--font-display);
     font-size: 0.95rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     color: var(--fg-on-dark-muted);
-    opacity: 0.85;
   }
 
-  .client-mark svg {
+  .client-country {
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--pixel-cyan);
+    opacity: 0.85;
   }
 
   @media (min-width: 960px) {

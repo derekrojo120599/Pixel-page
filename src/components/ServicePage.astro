@@ -1,0 +1,414 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import FaqAndFooter from './FaqAndFooter.astro';
+import {
+  EMAIL_ADDRESS,
+  SITE_NAME,
+  SITE_URL,
+  translations,
+  whatsappUrl,
+  type Locale,
+} from '../i18n/translations';
+import { serviceAltHref, serviceHref, type ServicePageContent } from '../i18n/services';
+
+interface Props {
+  locale: Locale;
+  service: ServicePageContent;
+}
+
+const { locale, service } = Astro.props;
+const t = translations[locale];
+const canonicalPath = serviceHref(locale, service.slug);
+const alternatePath = serviceAltHref(locale, service.slug);
+const serviceHrefs = t.services.items.find((item) => item.slug === service.slug);
+const whatsappHref = whatsappUrl(locale, 'servicePage', serviceHrefs?.title ?? service.h1);
+const labels =
+  locale === 'es'
+    ? {
+        back: 'Volver a servicios',
+        includes: 'Qué incluye',
+        timeline: 'Plazo estimado',
+        ideal: 'Para quién es',
+        faq: 'Preguntas sobre este servicio',
+        cta: 'Cotizar este servicio',
+        otherServices: 'Otros servicios',
+      }
+    : {
+        back: 'Back to services',
+        includes: 'What is included',
+        timeline: 'Typical timeline',
+        ideal: 'Who it is for',
+        faq: 'Questions about this service',
+        cta: 'Request a quote',
+        otherServices: 'Other services',
+      };
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: locale === 'es' ? 'Inicio' : 'Home',
+      item: new URL(locale === 'es' ? '/' : '/en/', SITE_URL).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: t.services.title,
+      item: new URL(`${locale === 'es' ? '/' : '/en/'}#services`, SITE_URL).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: serviceHrefs?.title ?? service.h1,
+      item: new URL(canonicalPath, SITE_URL).href,
+    },
+  ],
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: serviceHrefs?.title ?? service.h1,
+  serviceType: serviceHrefs?.title ?? service.h1,
+  description: service.metaDescription,
+  url: new URL(canonicalPath, SITE_URL).href,
+  provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  areaServed: ['United States', 'Latin America', 'Europe'],
+  availableLanguage: ['es', 'en'],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Layout
+  title={service.metaTitle}
+  description={service.metaDescription}
+  locale={locale}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+  jsonLd={[breadcrumbs, serviceSchema, faqSchema]}
+  analytics={{ view: 'service', label: service.slug }}
+>
+  <Navbar locale={locale} langHref={alternatePath} />
+
+  <main>
+    <section class="service-hero surface-dark">
+      <div class="bd-layer" aria-hidden="true">
+        <div class="bd-rings"></div>
+        <div class="bd-grain"></div>
+      </div>
+
+      <div class="container service-hero-inner">
+        <a href={`${locale === 'es' ? '/' : '/en/'}#services`} class="back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>{labels.back}</span>
+        </a>
+
+        <p class="service-kicker">{service.kicker}</p>
+        <h1 class="display-lg service-title">{service.h1}</h1>
+        <p class="service-lead">{service.lead}</p>
+
+        <div class="service-hero-actions">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>{labels.cta}</span>
+          </a>
+          <a href={`mailto:${EMAIL_ADDRESS}`} class="service-mail">{EMAIL_ADDRESS}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-body surface-light diag-top-light">
+      <div class="container service-columns">
+        <div class="service-narrative">
+          {service.sections.map((section) => (
+            <div class="narrative-block">
+              <h2>{section.heading}</h2>
+              <p>{section.body}</p>
+            </div>
+          ))}
+
+          <div class="service-faq">
+            <h2>{labels.faq}</h2>
+            <div class="faq-list">
+              {service.faqs.map((item) => (
+                <details class="faq-item">
+                  <summary>
+                    <span>{item.q}</span>
+                    <svg class="faq-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <aside class="service-sidebar">
+          <div class="side-box">
+            <h3>{labels.includes}</h3>
+            <ul>
+              {service.includes.map((entry) => (
+                <li>{entry}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="side-box side-facts">
+            <div>
+              <h3>{labels.timeline}</h3>
+              <p class="tabular">{service.timeline}</p>
+            </div>
+            <div>
+              <h3>{labels.ideal}</h3>
+              <p>{service.idealFor}</p>
+            </div>
+          </div>
+
+          <div class="side-box side-other">
+            <h3>{labels.otherServices}</h3>
+            <ul>
+              {t.services.items
+                .filter((item) => item.slug !== service.slug)
+                .map((item) => (
+                  <li><a href={serviceHref(locale, item.slug)}>{item.title}</a></li>
+                ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <FaqAndFooter locale={locale} />
+</Layout>
+
+<style>
+  .service-hero {
+    padding-top: 8.5rem;
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .service-hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    max-width: 60rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .service-kicker {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .service-title {
+    max-width: 22ch;
+    font-weight: 800;
+  }
+
+  .service-lead {
+    font-size: 1.15rem;
+    color: var(--fg-on-dark-muted);
+    max-width: 60ch;
+  }
+
+  .service-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 0.75rem;
+  }
+
+  .service-mail {
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--pixel-cyan);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .service-body {
+    padding-bottom: var(--section-y);
+  }
+
+  .service-columns {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .service-narrative {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .narrative-block h2,
+  .service-faq h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--pixel-violet);
+    margin-bottom: 0.75rem;
+  }
+
+  .narrative-block p {
+    font-size: 1.0625rem;
+    color: var(--fg-on-light-muted);
+  }
+
+  .service-faq {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-on-light);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--border-on-light);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 1px solid var(--border-on-light);
+  }
+
+  .faq-item summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--fg-on-light);
+    cursor: pointer;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    flex-shrink: 0;
+    color: var(--pixel-violet);
+    transition: transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-item p {
+    padding-bottom: 1.15rem;
+    color: var(--fg-on-light-muted);
+    font-size: 0.98rem;
+  }
+
+  .service-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .side-box {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-white);
+    border: 1px solid var(--border-on-light);
+  }
+
+  .side-box h3 {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pixel-violet);
+    margin-bottom: 0.8rem;
+  }
+
+  .side-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    color: var(--fg-on-light-muted);
+    font-size: 0.95rem;
+  }
+
+  .side-box a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--pixel-violet);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .side-box a:hover {
+    text-decoration: underline;
+  }
+
+  .side-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .side-facts p {
+    font-size: 0.95rem;
+    color: var(--fg-on-light-muted);
+  }
+
+  @media (min-width: 960px) {
+    .service-columns {
+      grid-template-columns: 7fr 4.5fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+  }
+</style>

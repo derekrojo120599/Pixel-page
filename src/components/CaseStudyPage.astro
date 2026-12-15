@@ -10,9 +10,10 @@ import Navbar from './Navbar.astro';
 import FaqAndFooter from './FaqAndFooter.astro';
 import {
   translations,
+  SITE_NAME,
+  SITE_URL,
+  whatsappUrl,
   type Locale,
-  WHATSAPP_URL_ES,
-  WHATSAPP_URL_EN,
 } from '../i18n/translations';
 
 interface Props {
@@ -22,21 +23,68 @@ interface Props {
 
 const { locale, caseIndex } = Astro.props;
 const work = translations[locale].work;
+const conceptual = translations[locale].conceptual;
 const item = work.cases[caseIndex];
 const nextIdx = (caseIndex + 1) % work.cases.length;
 const nextItem = work.cases[nextIdx];
 const caseImages = [case1, case2, case3, case4, case5];
 const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
 const homeWork = locale === 'es' ? '/#work' : '/en/#work';
-const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
+const canonicalPath = `${caseBase}${item.slug}/`;
+const alternatePath =
+  locale === 'es' ? `/en/projects/${item.slug}/` : `/proyectos/${item.slug}/`;
+const whatsappProject = whatsappUrl(locale, 'work', item.clientName);
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: locale === 'es' ? 'Inicio' : 'Home',
+      item: new URL(locale === 'es' ? '/' : '/en/', SITE_URL).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: work.title,
+      item: new URL(homeWork, SITE_URL).href,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: item.clientName,
+      item: new URL(canonicalPath, SITE_URL).href,
+    },
+  ],
+};
+
+const caseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: item.title,
+  headline: item.title,
+  description: item.summary,
+  abstract: item.challenge,
+  dateCreated: item.year,
+  inLanguage: locale,
+  creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  about: item.industry,
+  url: new URL(canonicalPath, SITE_URL).href,
+};
 ---
 
 <Layout
-  title={`${item.clientName} — PIXEL Agencia Creativa`}
+  title={`${item.clientName} — ${SITE_NAME}`}
   description={item.summary}
   locale={locale}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+  jsonLd={[breadcrumbs, caseSchema]}
+  analytics={{ view: 'case', label: item.slug }}
 >
-  <Navbar locale={locale} />
+  <Navbar locale={locale} langHref={alternatePath} />
 
   <main>
     <section class="case-hero surface-dark">
@@ -59,6 +107,8 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
           <span class="tabular">{item.year}</span>
         </div>
 
+        <span class="case-badge">{conceptual.badge}</span>
+
         <h1 class="display-lg case-title">{item.title}</h1>
         <p class="case-summary">{item.summary}</p>
 
@@ -66,9 +116,11 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
           <Image
             src={caseImages[caseIndex]}
             alt={`${item.clientName} — ${item.title}`}
-            width={1440}
+            widths={[480, 720, 960, 1440]}
+            sizes="(min-width: 960px) 62vw, 100vw"
             class="case-hero-img"
             loading="eager"
+            fetchpriority="high"
           />
         </div>
       </div>
@@ -86,7 +138,7 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
             <p>{item.solution}</p>
           </div>
           <div class="narrative-block outcome-block">
-            <h2>{work.labels.outcome}</h2>
+            <h2>{conceptual.outcomeLabel}</h2>
             <p class="outcome-text">{item.outcome}</p>
           </div>
         </div>
@@ -111,7 +163,7 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
           </div>
 
           <a
-            href={`${whatsappBase}%20(${encodeURIComponent(item.clientName)})`}
+            href={whatsappProject}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-primary case-cta"
@@ -155,6 +207,21 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
     color: var(--pixel-cyan);
     text-decoration: none;
     width: fit-content;
+  }
+
+  .case-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-dark);
+    background: rgba(23, 206, 201, 0.08);
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
   }
 
   .case-meta-row {

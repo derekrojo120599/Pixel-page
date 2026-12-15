@@ -9,7 +9,7 @@ import Packages from '../components/Packages.astro';
 import AboutAndTeam from '../components/AboutAndTeam.astro';
 import ProcessAndTestimonials from '../components/ProcessAndTestimonials.astro';
 import FaqAndFooter from '../components/FaqAndFooter.astro';
-import { translations, type Locale } from '../i18n/translations';
+import { translations, EMAIL_ADDRESS, SITE_NAME, SITE_URL, type Locale } from '../i18n/translations';
 
 interface Props {
   locale: Locale;
@@ -17,9 +17,57 @@ interface Props {
 
 const { locale } = Astro.props;
 const meta = translations[locale].meta;
+const faq = translations[locale].faq;
+
+const canonicalPath = locale === 'es' ? '/' : '/en/';
+const alternatePath = locale === 'es' ? '/en/' : '/';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  alternateName: 'PIXEL',
+  url: SITE_URL,
+  email: EMAIL_ADDRESS,
+  description: meta.description,
+  image: new URL('/apple-touch-icon.png', SITE_URL).href,
+  logo: new URL('/apple-touch-icon.png', SITE_URL).href,
+  priceRange: '$$',
+  telephone: '+58 412-068-6347',
+  areaServed: ['Venezuela', 'Spain', 'Argentina'],
+  knowsLanguage: ['es', 'en'],
+  makesOffer: translations[locale].services.items.map((service) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: service.title,
+      description: service.desc,
+      url: new URL(locale === 'es' ? `/servicios/${service.slug}/` : `/en/services/${service.slug}/`, SITE_URL).href,
+    },
+  })),
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 ---
 
-<Layout title={meta.title} description={meta.description} locale={locale}>
+<Layout
+  title={meta.title}
+  description={meta.description}
+  locale={locale}
+  canonicalPath={canonicalPath}
+  alternatePath={alternatePath}
+  jsonLd={[organization, faqPage]}
+  analytics={{ view: 'home' }}
+>
   <Navbar locale={locale} />
   <main>
     <Hero locale={locale} />
@@ -27,8 +75,8 @@ const meta = translations[locale].meta;
     <Services locale={locale} />
     <SelectedWork locale={locale} />
     <Packages locale={locale} />
-    <AboutAndTeam locale={locale} />
     <ProcessAndTestimonials locale={locale} />
+    <AboutAndTeam locale={locale} />
   </main>
   <FaqAndFooter locale={locale} />
 </Layout>

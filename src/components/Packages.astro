@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../i18n/translations';
-import { translations, WHATSAPP_URL_ES, WHATSAPP_URL_EN } from '../i18n/translations';
+import { translations, whatsappUrl } from '../i18n/translations';
 
 interface Props {
   locale: Locale;
@@ -8,7 +8,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].packages;
-const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
 ---
 
 <section class="packages surface-light diag-top-light" id="packages">
@@ -31,6 +30,7 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
           </div>
 
           <h3>{tier.name}</h3>
+          <div class="tier-price tabular">{tier.priceFrom}</div>
           <div class="tier-time tabular">{tier.timeline}</div>
           <p class="tier-ideal">{tier.ideal}</p>
 
@@ -46,7 +46,7 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
           </ul>
 
           <a
-            href={`${whatsappBase}%20(${encodeURIComponent(tier.name)})`}
+            href={whatsappUrl(locale, 'packages', tier.name)}
             target="_blank"
             rel="noopener noreferrer"
             class={`btn ${tier.featured ? 'btn-primary' : 'btn-dark'} tier-btn`}
@@ -61,13 +61,15 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
       ))}
     </div>
 
+    <p class="tier-note">{t.priceNote}</p>
+
     <div class="ai-callout" data-stagger>
       <div class="ai-callout-copy" data-stagger-item>
         <h3>{t.aiBannerTitle}</h3>
         <p>{t.aiBannerSub}</p>
       </div>
       <a
-        href={`${whatsappBase}%20(IA%20a%20medida)`}
+        href={whatsappUrl(locale, 'ai')}
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-primary"
@@ -161,6 +163,26 @@ const whatsappBase = locale === 'es' ? WHATSAPP_URL_ES : WHATSAPP_URL_EN;
   .tier-card h3 {
     font-size: 1.5rem;
     font-weight: 800;
+  }
+
+  .tier-price {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--fg-on-light);
+    margin-top: -0.4rem;
+  }
+
+  .tier-card.is-featured .tier-price {
+    color: var(--fg-on-dark);
+  }
+
+  .tier-note {
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--fg-on-light-muted);
   }
 
   .tier-time {

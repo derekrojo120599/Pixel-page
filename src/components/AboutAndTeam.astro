@@ -1,9 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import member1 from '../assets/team/member-1.jpg';
-import member2 from '../assets/team/member-2.jpg';
-import member3 from '../assets/team/member-3.jpg';
-import member4 from '../assets/team/member-4.jpg';
+import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/translations';
 import { translations } from '../i18n/translations';
 
@@ -13,7 +10,38 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].about;
-const portraits = [member1, member2, member3, member4];
+
+// Any photo dropped into src/assets/team/ is picked up automatically and matched
+// to a person by its filename (e.g. derek-rojo.jpg). Without a photo the card
+// falls back to a monogram: generated stock faces must never carry a real name.
+const photos = import.meta.glob<ImageMetadata>(
+  ['../assets/team/*.{jpg,jpeg,png,webp}', '!../assets/team/member-*'],
+  { eager: true, import: 'default' }
+);
+
+const slug = (value: string) =>
+  value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+const photoByName = new Map(
+  Object.entries(photos).map(([path, image]) => [
+    path.split('/').pop()!.replace(/\.[^.]+$/, ''),
+    image,
+  ])
+);
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
 ---
 
 <section class="about surface-violet diag-top-dark" id="about">
@@ -61,22 +89,30 @@ const portraits = [member1, member2, member3, member4];
         <span class="line-mask"><span class="line-reveal w-strong">{t.teamTitle}</span></span>
       </h3>
       <div class="team-grid" data-stagger>
-        {t.team.map((member, idx) => (
-          <div class="team-member" data-stagger-item>
-            <div class="avatar-frame">
-              <Image
-                src={portraits[idx]}
-                alt={`${member.name} — ${member.role}`}
-                width={520}
-                class="avatar-photo"
-              />
-              <div class="avatar-scrim" aria-hidden="true"></div>
-              <span class="tabular" aria-hidden="true">0{idx + 1}</span>
+        {t.team.map((member) => {
+          const photo = photoByName.get(slug(member.name));
+          return (
+            <div class="team-member" data-stagger-item>
+              <div class="avatar-frame">
+                {photo ? (
+                  <Image
+                    src={photo}
+                    alt={member.name}
+                    widths={[220, 320, 520]}
+                    sizes="(min-width: 960px) 22vw, (min-width: 600px) 45vw, 45vw"
+                    class="avatar-photo"
+                  />
+                ) : (
+                  <div class="avatar-monogram" aria-hidden="true">{initials(member.name)}</div>
+                )}
+                <div class="avatar-scrim" aria-hidden="true"></div>
+              </div>
+              <h4>{member.name}</h4>
+              <p class="member-role">{member.discipline}</p>
+              <p class="member-focus">{member.focus}</p>
             </div>
-            <h4>{member.name}</h4>
-            <p>{member.role}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   </div>
@@ -192,13 +228,19 @@ const portraits = [member1, member2, member3, member4];
     transition: transform var(--dur-mid) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
   }
 
-  .avatar-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    transition: transform 720ms var(--ease-out-expo);
+  .avatar-monogram {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(120% 120% at 30% 0%, rgba(23, 206, 201, 0.22), transparent 55%),
+      linear-gradient(160deg, var(--pixel-violet) 0%, #22051f 100%);
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--pixel-cyan);
   }
 
   .avatar-scrim {
@@ -213,29 +255,47 @@ const portraits = [member1, member2, member3, member4];
     border-color: var(--pixel-cyan);
   }
 
-  .team-member:hover .avatar-photo {
-    transform: scale(1.05);
-  }
-
-  .avatar-frame span {
-    position: absolute;
-    left: 1.1rem;
-    bottom: 0.9rem;
-    z-index: 1;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--pixel-cyan);
-  }
-
   .team-member h4 {
     font-size: 1.1rem;
     font-weight: 700;
   }
 
-  .team-member p {
+  .member-role {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .member-focus {
     font-size: 0.9rem;
     color: rgba(247, 245, 250, 0.76);
+  }
+
+  @media (max-width: 559px) {
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .avatar-frame {
+      aspect-ratio: 1 / 1;
+    }
+
+    .avatar-monogram {
+      font-size: 1.9rem;
+    }
+
+    .member-role {
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+    }
+
+    .member-focus {
+      font-size: 0.84rem;
+    }
   }
 
   @media (min-width: 960px) {

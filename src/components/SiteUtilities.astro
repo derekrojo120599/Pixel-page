@@ -1,0 +1,173 @@
+---
+import type { Locale } from '../i18n/translations';
+import { whatsappUrl } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const wa = whatsappUrl(locale, 'floating');
+const labels =
+  locale === 'es'
+    ? { cta: 'Cotizar por WhatsApp', top: 'Volver arriba' }
+    : { cta: 'Get a quote on WhatsApp', top: 'Back to top' };
+---
+
+<div class="site-utils" data-visible="false">
+  <a
+    href={wa}
+    class="fab-wa"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={labels.cta}
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>{labels.cta}</span>
+  </a>
+
+  <button type="button" class="to-top" aria-label={labels.top}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="6" />
+      <polyline points="6 12 12 6 18 12" />
+    </svg>
+  </button>
+</div>
+
+<script is:inline>
+  const utils = document.querySelector('.site-utils');
+  const toTop = document.querySelector('.to-top');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 899px)');
+
+  // Mobile gets a docked bar with reserved space, so nothing is ever covered.
+  // Desktop only needs the back-to-top control, further down the page.
+  const sync = () => {
+    const y = window.scrollY;
+    const threshold = narrow.matches ? 320 : 900;
+    utils?.setAttribute('data-visible', String(y > threshold));
+  };
+
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+  narrow.addEventListener('change', sync);
+
+  toTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+  });
+</script>
+
+<style>
+  .site-utils {
+    position: fixed;
+    top: auto;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 220ms ease,
+      transform 220ms var(--ease-out-expo),
+      visibility 220ms linear;
+  }
+
+  .site-utils[data-visible='true'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* Desktop keeps the header CTA, so the floating one stays out of the way. */
+  .fab-wa {
+    display: none;
+  }
+
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-dark);
+    background-color: rgba(11, 11, 11, 0.86);
+    backdrop-filter: blur(10px);
+    color: var(--fg-on-dark);
+    cursor: pointer;
+  }
+
+  .to-top:hover {
+    border-color: var(--pixel-cyan);
+    color: var(--pixel-cyan);
+  }
+
+  @media (max-width: 899px) {
+    /* Docked bottom bar. Body reserves its height, so content scrolls above it
+       instead of hiding behind a floating bubble. */
+    .site-utils {
+      right: 0;
+      bottom: 0;
+      left: 0;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem calc(0.9rem + env(safe-area-inset-right, 0px))
+        calc(0.55rem + env(safe-area-inset-bottom, 0px))
+        calc(0.9rem + env(safe-area-inset-left, 0px));
+      background: rgba(11, 11, 11, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(247, 245, 250, 0.14);
+      transform: translateY(100%);
+    }
+
+    .site-utils[data-visible='true'] {
+      transform: none;
+    }
+
+    .fab-wa {
+      display: inline-flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--pixel-cyan);
+      color: var(--pixel-cyan-ink);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .to-top {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+    }
+
+    :global(body) {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-utils {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

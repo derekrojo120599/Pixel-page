@@ -7,15 +7,54 @@ import '@fontsource/montserrat/800.css';
 import '@fontsource/lato/400.css';
 import '@fontsource/lato/700.css';
 import '../styles/tokens.css';
-import type { Locale } from '../i18n/translations';
+import montserrat800 from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url';
+import montserrat300i from '@fontsource/montserrat/files/montserrat-latin-300-italic.woff2?url';
+import lato400 from '@fontsource/lato/files/lato-latin-400-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import heroBg from '../assets/showcase/hero-bg.jpg';
+import SiteUtilities from '../components/SiteUtilities.astro';
+import Analytics from '../components/Analytics.astro';
+import { SITE_NAME, SITE_URL, type Locale } from '../i18n/translations';
 
 interface Props {
   title: string;
   description: string;
   locale: Locale;
+  /** Absolute path of the current page, used for the canonical URL. */
+  canonicalPath?: string;
+  /** Absolute path of this page in the other locale, used for hreflang. */
+  alternatePath?: string;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Page-level analytics view, emitted once analytics.ts is active. */
+  analytics?: { view: string; label?: string };
 }
 
-const { title, description, locale } = Astro.props;
+const {
+  title,
+  description,
+  locale,
+  canonicalPath = Astro.url.pathname,
+  alternatePath,
+  jsonLd = [],
+  noindex = false,
+  analytics,
+} = Astro.props;
+
+const ogImage = await getImage({
+  src: heroBg,
+  width: 1200,
+  height: 630,
+  format: 'jpeg',
+  fit: 'cover',
+  quality: 82,
+});
+
+const canonicalUrl = new URL(canonicalPath, SITE_URL).href;
+const ogImageUrl = new URL(ogImage.src, SITE_URL).href;
+const otherLocale: Locale = locale === 'es' ? 'en' : 'es';
+const ogLocale = locale === 'es' ? 'es_ES' : 'en_US';
+const ogLocaleAlt = locale === 'es' ? 'en_US' : 'es_ES';
 ---
 
 <!doctype html>
@@ -25,15 +64,56 @@ const { title, description, locale } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+
+    {
+      alternatePath && (
+        <>
+          <link rel="alternate" hreflang={locale} href={canonicalUrl} />
+          <link rel="alternate" hreflang={otherLocale} href={new URL(alternatePath, SITE_URL).href} />
+          <link rel="alternate" hreflang="x-default" href={locale === 'es' ? canonicalUrl : new URL(alternatePath, SITE_URL).href} />
+        </>
+      )
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ogLocale} />
+    {alternatePath && <meta property="og:locale:alternate" content={ogLocaleAlt} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <meta name="theme-color" content="#3C0B5F" />
+    <link rel="preload" href={montserrat800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserrat300i} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={lato400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    {
+      jsonLd.map((data) => (
+        <script type="application/ld+json" set:html={JSON.stringify(data)} />
+      ))
+    }
   </head>
   <body>
+    {analytics && <div data-analytics-view={analytics.view} data-analytics-label={analytics.label} hidden />}
     <slot />
+    <SiteUtilities locale={locale} />
+    <Analytics />
     <script>
       import '../scripts/motion.ts';
     </script>

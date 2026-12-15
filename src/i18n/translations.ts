@@ -1,11 +1,50 @@
 export type Locale = 'es' | 'en';
 
+export const SITE_URL = 'https://pixelagencia.com';
+export const SITE_NAME = 'PIXEL Agencia Creativa';
+export const WHATSAPP_NUMBER = '584120686347';
 export const WHATSAPP_NUMBER_DISPLAY = '+58 412-068-6347';
-export const WHATSAPP_URL_ES =
-  'https://wa.me/584120686347?text=Hola%20Pixel%2C%20quiero%20cotizar%20un%20proyecto.';
-export const WHATSAPP_URL_EN =
-  'https://wa.me/584120686347?text=Hi%20Pixel%2C%20I%20would%20like%20to%20start%20a%20project.';
 export const EMAIL_ADDRESS = 'hola@pixelagencia.com';
+
+/**
+ * Prefilled WhatsApp messages per entry point. WhatsApp ignores UTM parameters,
+ * so each surface sends a distinct message instead; that is what makes the
+ * conversion source readable on the receiving side.
+ */
+const WA_MESSAGES = {
+  es: {
+    default: 'Hola PIXEL, quiero cotizar un proyecto.',
+    hero: 'Hola PIXEL, vengo de la portada y quiero cotizar un proyecto.',
+    navbar: 'Hola PIXEL, quiero contarles mi proyecto.',
+    services: 'Hola PIXEL, me interesa el servicio de',
+    work: 'Hola PIXEL, quiero un proyecto similar a un caso de su portafolio.',
+    packages: 'Hola PIXEL, quiero cotizar el plan',
+    ai: 'Hola PIXEL, quiero consultar un proyecto de IA a medida.',
+    servicePage: 'Hola PIXEL, quiero cotizar el servicio de',
+    footer: 'Hola PIXEL, quiero recibir una propuesta.',
+    floating: 'Hola PIXEL, quiero cotizar un proyecto.',
+  },
+  en: {
+    default: 'Hi PIXEL, I would like to start a project.',
+    hero: 'Hi PIXEL, I came from the homepage and would like a quote.',
+    navbar: 'Hi PIXEL, I want to talk about a project.',
+    services: 'Hi PIXEL, I am interested in your',
+    work: 'Hi PIXEL, I want a project similar to a case in your portfolio.',
+    packages: 'Hi PIXEL, I would like a quote for the plan',
+    ai: 'Hi PIXEL, I want to discuss a custom AI project.',
+    servicePage: 'Hi PIXEL, I would like a quote for',
+    footer: 'Hi PIXEL, I would like a proposal.',
+    floating: 'Hi PIXEL, I would like a project quote.',
+  },
+} as const;
+
+export type WhatsAppContext = keyof typeof WA_MESSAGES.es;
+
+export function whatsappUrl(locale: Locale, context: WhatsAppContext = 'default', detail?: string): string {
+  const base = WA_MESSAGES[locale][context] ?? WA_MESSAGES[locale].default;
+  const text = detail ? `${base} ${detail}.` : base;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
 
 export const translations = {
   es: {
@@ -18,33 +57,51 @@ export const translations = {
       services: 'Servicios',
       work: 'Portafolio',
       packages: 'Planes',
+      process: 'Proceso',
       about: 'Nosotros',
       faq: 'FAQ',
+      contact: 'Contacto',
       cta: 'Hablemos',
       langSwitch: 'EN',
       langHref: '/en/',
       homeHref: '/',
     },
     hero: {
+      eyebrow: 'Agencia creativa · Branding, desarrollo web y apps',
       headlineLead: 'Diseño y código',
       headlineLight: 'con pulso creativo',
       headlineEnd: 'y precisión en IA.',
       subtitle:
         'Construimos marcas, productos web y apps móviles para startups y equipos globales. De la identidad visual al despliegue, con procesos potenciados por inteligencia artificial.',
       ctaPrimary: 'Iniciar por WhatsApp',
-      ctaSecondary: 'Ver casos reales',
+      ctaSecondary: 'Ver proyectos',
       metaRight: 'BRANDING · WEB & MOBILE · IA',
       metaLocation: 'STARTUPS & CLIENTES GLOBALES',
     },
+    conceptual: {
+      badge: 'Proyecto conceptual',
+      outcomeLabel: 'Objetivo del proyecto',
+      note: 'Los casos de esta página son proyectos conceptuales de portafolio: describen el problema y la solución que diseñamos, no resultados auditados. Nuestros clientes reales están listados arriba; los casos completos los compartimos en la primera llamada.',
+    },
     trust: {
       metrics: [
-        { value: '+35', label: 'Proyectos entregados en marca y producto' },
-        { value: '8', label: 'Países con clientes y startups activas' },
+        { value: '9', label: 'Clientes y marcas atendidas' },
+        { value: '3', label: 'Países: Venezuela, España y Argentina' },
         { value: '< 24h', label: 'Respuesta directa con alcance estimado' },
         { value: '100%', label: 'Código fuente y archivos editables tuyos' },
       ],
-      clientsLabel: 'Marcas y startups de referencia (ejemplos)',
-      clients: ['VeloPay', 'KuraMed', 'NexoAI', 'TerraCraft', 'AuraLabs', 'OrbitOps'],
+      clientsLabel: 'Clientes',
+      clients: [
+        { name: 'Sempiterno Solution', country: 'España' },
+        { name: 'Salinas Consultora', country: 'Argentina' },
+        { name: 'American English Collage', country: 'Venezuela' },
+        { name: 'IP Sistemas', country: 'Venezuela' },
+        { name: 'Pastelitos el Maracucho', country: 'Venezuela' },
+        { name: 'Grupo Gilgod', country: 'Venezuela' },
+        { name: 'Inmortal Gaming', country: 'Venezuela' },
+        { name: 'Zolemca Store', country: 'Venezuela' },
+        { name: 'Valera Comics Gamer', country: 'Venezuela' },
+      ],
     },
     services: {
       title: 'Todo tu ecosistema digital bajo un mismo criterio.',
@@ -52,21 +109,25 @@ export const translations = {
         'Integramos dirección de arte, ingeniería de software e IA aplicada para que tu marca salga al mercado sin fricción entre diseño y desarrollo.',
       items: [
         {
+          slug: 'branding',
           title: 'Branding e Identidad Visual',
           desc: 'Sistemas de marca, logotipos, guías visuales y dirección creativa pensados para escalar en producto y comunicación.',
           tags: ['Identidad', 'Brandbook', 'Dirección de Arte'],
         },
         {
+          slug: 'diseno-grafico',
           title: 'Diseño Gráfico y Contenido',
           desc: 'Piezas de alto impacto, sistemas para redes sociales, campañas de lanzamiento y material editorial.',
           tags: ['Social Media', 'Campañas', 'Editorial'],
         },
         {
+          slug: 'web-mobile',
           title: 'Desarrollo Web y Mobile',
           desc: 'Sitios de alto rendimiento, plataformas SaaS y aplicaciones móviles con arquitectura limpia y UX cuidada.',
           tags: ['Web Apps', 'iOS & Android', 'Performance'],
         },
         {
+          slug: 'ia',
           title: 'Diseño y Desarrollo con IA',
           desc: 'Flujos generativos, prototipado acelerado, automatizaciones e integraciones LLM listas para producción.',
           tags: ['AI Workflows', 'Integraciones', 'Automatización'],
@@ -80,7 +141,7 @@ export const translations = {
     },
     work: {
       title: 'Trabajo seleccionado.',
-      subtitle: 'Cinco proyectos reales donde marca, producto e ingeniería trabajan juntos.',
+      subtitle: 'Proyectos donde marca, producto e ingeniería trabajan juntos.',
       viewCase: 'Ver caso completo',
       inquireCase: 'Cotizar algo similar',
       backToWork: 'Volver al portafolio',
@@ -109,7 +170,7 @@ export const translations = {
             'Diseñamos un sistema visual sobrio con tipografía tabular, diagramas interactivos de liquidación y una web bilingüe en Astro enfocada en agendar demos y validar confianza técnica.',
           deliverables: ['Logotipo e isotipo vectorial', 'Manual de marca en Figma', 'Design system web', 'Sitio bilingüe ES/EN'],
           stack: ['Branding', 'Figma', 'Astro', 'TypeScript', 'Motion'],
-          outcome: '+42% en solicitudes de demo calificadas durante los primeros 60 días tras el lanzamiento.',
+          outcome: 'Objetivo del proyecto: +42% en solicitudes de demo calificadas en los primeros 60 días tras el lanzamiento.',
         },
         {
           slug: 'kuramed-healthtech-mobile',
@@ -127,7 +188,8 @@ export const translations = {
             'Reestructuramos los flujos clave en 3 toques, validamos prototipos asistidos por IA con usuarios reales y empaquetamos un kit de lanzamiento para redes sociales.',
           deliverables: ['Identidad visual limpia', 'Prototipo interactivo móvil', 'App React Native iOS/Android', 'Plantillas de redes'],
           stack: ['UI/UX Mobile', 'React Native', 'Figma', 'Social Kit'],
-          outcome: 'Reducción del 55% en tiempo de registro diario y aprobación directa en App Store y Play Store.',
+          outcome:
+            'Objetivo del proyecto: reducir el tiempo de registro diario alrededor de un 55% y pasar revisión limpia en App Store y Play Store.',
         },
         {
           slug: 'nexoai-saas-copilot',
@@ -145,7 +207,8 @@ export const translations = {
             'Diseñamos un workspace conversacional limpio con vista previa en vivo de acciones, microinteracciones de estado y web de lanzamiento preparada para Product Hunt.',
           deliverables: ['Arquitectura UX del copiloto', 'Interfaz web en producción', 'Integración de streaming LLM', 'Landing de lanzamiento'],
           stack: ['Product Design', 'Next.js', 'LLM Streaming', 'Design Tokens'],
-          outcome: 'Primeros 1,200 usuarios registrados en semana de lanzamiento con retención estable.',
+          outcome:
+            'Objetivo del proyecto: 1.200 usuarios registrados en la semana de lanzamiento con retención semanal estable.',
         },
         {
           slug: 'terracraft-ecommerce-arte',
@@ -163,7 +226,8 @@ export const translations = {
             'Renovamos el sistema gráfico y packaging, dirigimos la estética visual para pauta y construimos una tienda ultra ligera con checkout directo optimizado.',
           deliverables: ['Rebranding y packaging', 'Dirección de arte y lookbook', 'Storefront rápido', 'Campaña social de lanzamiento'],
           stack: ['Branding', 'Packaging', 'E-commerce', 'Meta Ads Kit'],
-          outcome: 'Carga por debajo de 1.2s en 4G y aumento del 31% en tasa de conversión móvil.',
+          outcome:
+            'Objetivo del proyecto: carga por debajo de 1,2 s en 4G y +31% en conversión móvil.',
         },
         {
           slug: 'auralabs-marca-global',
@@ -181,7 +245,8 @@ export const translations = {
             'Construimos un sistema modular reutilizable (deck para inversores, piezas sociales y web corporativa) coherente de extremo a extremo.',
           deliverables: ['Brandbook completo', 'Pitch deck para inversores', 'Biblioteca social editable', 'Web corporativa ES/EN'],
           stack: ['Visual System', 'Editorial', 'Astro', 'Pitch Deck'],
-          outcome: 'Cierre de ronda pre-seed con identidad consistente en web, deck y canales sociales.',
+          outcome:
+            'Objetivo del proyecto: sostener el cierre de una ronda pre-seed con identidad consistente en web, deck y canales.',
         },
       ],
     },
@@ -193,10 +258,13 @@ export const translations = {
         'Trabajamos por proyecto cerrado o como equipo continuo. Todo el código y archivos editables quedan 100% a tu nombre.',
       popularBadge: 'Más solicitado',
       ctaBtn: 'Cotizar modalidad',
+      priceNote:
+        'Valores de referencia en USD. El alcance y el monto final se confirman en la propuesta.',
       tiers: [
         {
           tag: '01 · Branding + Web',
           name: 'Identidad & Lanzamiento',
+          priceFrom: 'Desde $750',
           timeline: '2 – 3 semanas',
           ideal: 'Ideal para startups en etapa temprana o marcas que necesitan presencia profesional rápida.',
           features: [
@@ -210,6 +278,7 @@ export const translations = {
         {
           tag: '02 · Diseño + Ingeniería',
           name: 'Producto Web / Mobile',
+          priceFrom: 'Desde $2,900',
           timeline: '4 – 8 semanas',
           ideal: 'Para SaaS, plataformas a medida, tiendas online o apps móviles listas para escalar.',
           features: [
@@ -223,6 +292,7 @@ export const translations = {
         {
           tag: '03 · Retainer / Sprint',
           name: 'Partner Creativo + IA',
+          priceFrom: 'Desde $950 / mes',
           timeline: 'Mensual flexible',
           ideal: 'Tu departamento de diseño gráfico, redes sociales, evolución web y automatización con IA.',
           features: [
@@ -263,12 +333,28 @@ export const translations = {
         { label: '03 · Código limpio', text: 'Ingeniería asistida con revisión humana estricta, pruebas y alto rendimiento.' },
         { label: '04 · Automatización', text: 'Integración real de LLMs, agentes y flujos internos en tus productos.' },
       ],
-      teamTitle: 'El equipo detrás de Pixel',
+      teamTitle: 'El equipo detrás de PIXEL',
       team: [
-        { name: 'Integrante 01', role: 'Dirección Creativa & Branding' },
-        { name: 'Integrante 02', role: 'Diseño Gráfico & Contenido' },
-        { name: 'Integrante 03', role: 'Desarrollo Web, Mobile & IA' },
-        { name: 'Integrante 04', role: 'Estrategia & Gestión de Producto' },
+        {
+          name: 'Derek Rojo',
+          discipline: 'Dirección Creativa & Branding',
+          focus: 'Sistemas de marca, dirección de arte y criterio visual en cada entrega.',
+        },
+        {
+          name: 'Fabiana Paredes',
+          discipline: 'Diseño Gráfico & Contenido',
+          focus: 'Piezas, plantillas y campañas que sostienen la identidad en el día a día.',
+        },
+        {
+          name: 'Gabriel Torres',
+          discipline: 'Desarrollo Web, Mobile & IA',
+          focus: 'Astro, React y React Native con rendimiento y accesibilidad medidos.',
+        },
+        {
+          name: 'Ariana Paredes',
+          discipline: 'Estrategia & Gestión de Producto',
+          focus: 'Alcance, prioridades y entregas semanales sin sorpresas.',
+        },
       ],
     },
     process: {
@@ -295,25 +381,25 @@ export const translations = {
           desc: 'Despliegue optimizado, transferencia de activos y acompañamiento post-lanzamiento.',
         },
       ],
-      testimonialsTitle: 'Lo que dicen quienes trabajan con nosotros',
+      testimonialsTitle: 'Escenarios típicos de proyecto',
+      testimonialsLead:
+        'Los casos de esta página son proyectos conceptuales. Estos escenarios resumen el tipo de problema que resolvemos y cómo lo abordamos; no son reseñas atribuidas a clientes.',
+      testimonialsLabel: 'Proyecto conceptual',
       testimonials: [
         {
           quote:
-            'Lograron traducir nuestra idea técnica en una marca clara y una web rápida que nuestros clientes internacionales entendieron al instante.',
-          author: 'Carlos Méndez',
-          role: 'Founder & CEO · VeloPay (Ejemplo)',
+            'Traducir una idea técnica en una marca clara y una web rápida que nuestros clientes internacionales entiendan al instante.',
+          scenario: 'Fintech B2B · Identidad + web',
         },
         {
           quote:
-            'Tener branding, redes y desarrollo en un solo equipo nos ahorró meses de coordinación entre proveedores.',
-          author: 'Laura Ríos',
-          role: 'Head of Growth · NexoAI (Ejemplo)',
+            'Tener branding, redes y desarrollo en un solo equipo para evitar meses de coordinación entre proveedores.',
+          scenario: 'SaaS · Sistema de contenido + producto',
         },
         {
           quote:
-            'Su uso de IA en prototipado nos permitió validar tres direcciones visuales en días y lanzar sin sorpresas.',
-          author: 'Diego Navarro',
-          role: 'Co-founder · TerraCraft (Ejemplo)',
+            'Usar IA en prototipado para validar tres direcciones visuales en días y lanzar sin sorpresas.',
+          scenario: 'Marca en lanzamiento · Dirección de arte',
         },
       ],
     },
@@ -346,7 +432,7 @@ export const translations = {
         },
         {
           q: '¿Trabajan con startups fuera de Latinoamérica?',
-          a: 'Sí, operamos en formato remoto con entregables y comunicación fluida tanto en español como en inglés across US, LATAM y Europa.',
+          a: 'Sí, operamos en formato remoto con entregables y comunicación fluida tanto en español como en inglés en EE. UU., LATAM y Europa.',
         },
         {
           q: '¿Cómo iniciamos un proyecto y cuánto tardan en cotizar?',
@@ -384,14 +470,17 @@ export const translations = {
       services: 'Services',
       work: 'Work',
       packages: 'Plans',
+      process: 'Process',
       about: 'About',
       faq: 'FAQ',
+      contact: 'Contact',
       cta: 'Let’s talk',
       langSwitch: 'ES',
       langHref: '/',
       homeHref: '/en/',
     },
     hero: {
+      eyebrow: 'Creative agency · Branding, web development & apps',
       headlineLead: 'Design and code',
       headlineLight: 'with creative pulse',
       headlineEnd: 'and AI precision.',
@@ -402,15 +491,30 @@ export const translations = {
       metaRight: 'BRANDING · WEB & MOBILE · AI',
       metaLocation: 'STARTUPS & GLOBAL CLIENTS',
     },
+    conceptual: {
+      badge: 'Concept project',
+      outcomeLabel: 'Project goal',
+      note: 'The cases on this page are concept portfolio projects: they describe the problem and the solution we designed, not audited results. Our real clients are listed above; we share the full case work on our first call.',
+    },
     trust: {
       metrics: [
-        { value: '+35', label: 'Brand & digital product launches' },
-        { value: '8', label: 'Countries served across startups & teams' },
+        { value: '9', label: 'Clients & brands served' },
+        { value: '3', label: 'Countries: Venezuela, Spain & Argentina' },
         { value: '< 24h', label: 'Direct reply with scoped estimate' },
         { value: '100%', label: 'Source code & editable files owned by you' },
       ],
-      clientsLabel: 'Sample partner brands & startups',
-      clients: ['VeloPay', 'KuraMed', 'NexoAI', 'TerraCraft', 'AuraLabs', 'OrbitOps'],
+      clientsLabel: 'Clients',
+      clients: [
+        { name: 'Sempiterno Solution', country: 'Spain' },
+        { name: 'Salinas Consultora', country: 'Argentina' },
+        { name: 'American English Collage', country: 'Venezuela' },
+        { name: 'IP Sistemas', country: 'Venezuela' },
+        { name: 'Pastelitos el Maracucho', country: 'Venezuela' },
+        { name: 'Grupo Gilgod', country: 'Venezuela' },
+        { name: 'Inmortal Gaming', country: 'Venezuela' },
+        { name: 'Zolemca Store', country: 'Venezuela' },
+        { name: 'Valera Comics Gamer', country: 'Venezuela' },
+      ],
     },
     services: {
       title: 'Your entire digital ecosystem under one craft standard.',
@@ -418,21 +522,25 @@ export const translations = {
         'We unite art direction, software engineering, and applied AI so your brand ships without friction between design and code.',
       items: [
         {
+          slug: 'branding',
           title: 'Branding & Visual Identity',
           desc: 'Brand systems, logos, visual guidelines, and creative direction built to scale across product and marketing.',
           tags: ['Identity', 'Brandbook', 'Art Direction'],
         },
         {
+          slug: 'diseno-grafico',
           title: 'Graphic Design & Content',
           desc: 'High-impact visuals, social media systems, launch campaigns, and editorial assets.',
           tags: ['Social Media', 'Campaigns', 'Editorial'],
         },
         {
+          slug: 'web-mobile',
           title: 'Web & Mobile Development',
           desc: 'High-performance websites, SaaS platforms, and mobile apps with clean architecture and sharp UX.',
           tags: ['Web Apps', 'iOS & Android', 'Performance'],
         },
         {
+          slug: 'ia',
           title: 'AI-Powered Design & Dev',
           desc: 'Generative workflows, rapid prototyping, automations, and production-ready LLM integrations.',
           tags: ['AI Workflows', 'Integrations', 'Automation'],
@@ -446,7 +554,7 @@ export const translations = {
     },
     work: {
       title: 'Selected work.',
-      subtitle: 'Five real engagements where brand, product, and engineering come together.',
+      subtitle: 'Engagements where brand, product, and engineering come together.',
       viewCase: 'View case study',
       inquireCase: 'Inquire about similar scope',
       backToWork: 'Back to portfolio',
@@ -475,7 +583,8 @@ export const translations = {
             'We designed a sharp visual system with tabular typography, interactive settlement visuals, and a fast bilingual Astro site built for demo conversion.',
           deliverables: ['Logo & isometric mark', 'Figma brand guidelines', 'Web design system', 'Bilingual ES/EN site'],
           stack: ['Branding', 'Figma', 'Astro', 'TypeScript', 'Motion'],
-          outcome: '+42% increase in qualified demo requests within the first 60 days post-launch.',
+          outcome:
+            'Project goal: +42% in qualified demo requests within the first 60 days after launch.',
         },
         {
           slug: 'kuramed-healthtech-mobile',
@@ -493,7 +602,8 @@ export const translations = {
             'We condensed core logging flows into 3 taps, validated AI-assisted prototypes with users, and delivered a cohesive social launch kit.',
           deliverables: ['Clean visual identity', 'Interactive mobile prototype', 'iOS/Android React Native app', 'Social media templates'],
           stack: ['Mobile UI/UX', 'React Native', 'Figma', 'Social Kit'],
-          outcome: '55% faster daily symptom logging and clean App Store & Play Store approval.',
+          outcome:
+            'Project goal: cut daily logging time by roughly 55% and clear App Store and Play Store review in one pass.',
         },
         {
           slug: 'nexoai-saas-copilot',
@@ -511,7 +621,8 @@ export const translations = {
             'We crafted a calm conversational workspace with live action previews, crisp status feedback, and a high-converting launch site.',
           deliverables: ['Copilot UX architecture', 'Production web frontend', 'LLM streaming integration', 'Launch landing page'],
           stack: ['Product Design', 'Next.js', 'LLM Streaming', 'Design Tokens'],
-          outcome: '1,200+ users onboarded during launch week with strong weekly retention.',
+          outcome:
+            'Project goal: 1,200 users onboarded during launch week with stable weekly retention.',
         },
         {
           slug: 'terracraft-ecommerce-arte',
@@ -529,7 +640,8 @@ export const translations = {
             'We refreshed packaging and art direction, produced a paid-social creative kit, and shipped a sub-second mobile storefront.',
           deliverables: ['Rebranding & packaging', 'Art direction & lookbook', 'Fast storefront', 'Launch social campaign'],
           stack: ['Branding', 'Packaging', 'E-commerce', 'Meta Ads Kit'],
-          outcome: 'Sub-1.2s load time on 4G and +31% lift in mobile checkout conversion.',
+          outcome:
+            'Project goal: sub-1.2s load time on 4G and +31% mobile conversion.',
         },
         {
           slug: 'auralabs-marca-global',
@@ -547,7 +659,8 @@ export const translations = {
             'We built an end-to-end modular system spanning investor deck, social templates, and a bilingual corporate site.',
           deliverables: ['Full brandbook', 'Investor pitch deck', 'Editable social library', 'Bilingual ES/EN website'],
           stack: ['Visual System', 'Editorial', 'Astro', 'Pitch Deck'],
-          outcome: 'Closed pre-seed round with unified visual authority across web, deck, and social.',
+          outcome:
+            'Project goal: support a pre-seed close with one consistent identity across web, deck, and channels.',
         },
       ],
     },
@@ -559,10 +672,13 @@ export const translations = {
         'Work with us on fixed-scope projects or ongoing retainers. All source code and editable files belong 100% to you.',
       popularBadge: 'Most popular',
       ctaBtn: 'Request this plan',
+      priceNote:
+        'Reference prices in USD. Final scope and amount are confirmed in the proposal.',
       tiers: [
         {
           tag: '01 · Branding + Web',
           name: 'Identity & Launch',
+          priceFrom: 'From $750',
           timeline: '2 – 3 weeks',
           ideal: 'Built for early-stage startups or brands needing a sharp, credible market launch.',
           features: [
@@ -576,6 +692,7 @@ export const translations = {
         {
           tag: '02 · Design + Engineering',
           name: 'Web / Mobile Product',
+          priceFrom: 'From $2,900',
           timeline: '4 – 8 weeks',
           ideal: 'For SaaS platforms, custom web apps, e-commerce, or iOS & Android apps ready to scale.',
           features: [
@@ -589,6 +706,7 @@ export const translations = {
         {
           tag: '03 · Retainer / Sprint',
           name: 'Creative + AI Partner',
+          priceFrom: 'From $950 / mo',
           timeline: 'Flexible monthly',
           ideal: 'Your dedicated team for graphic design, social content, web iteration, and AI automation.',
           features: [
@@ -629,12 +747,28 @@ export const translations = {
         { label: '03 · Clean Code', text: 'AI-accelerated builds backed by strict human code review and testing.' },
         { label: '04 · Automation', text: 'Production LLM integrations, agents, and internal workflows inside your product.' },
       ],
-      teamTitle: 'The team behind Pixel',
+      teamTitle: 'The team behind PIXEL',
       team: [
-        { name: 'Member 01', role: 'Creative Direction & Branding' },
-        { name: 'Member 02', role: 'Graphic Design & Content' },
-        { name: 'Member 03', role: 'Web, Mobile & AI Engineering' },
-        { name: 'Member 04', role: 'Strategy & Product Management' },
+        {
+          name: 'Derek Rojo',
+          discipline: 'Creative Direction & Branding',
+          focus: 'Brand systems, art direction, and visual judgement on every delivery.',
+        },
+        {
+          name: 'Fabiana Paredes',
+          discipline: 'Graphic Design & Content',
+          focus: 'Assets, templates, and campaigns that keep the identity consistent day to day.',
+        },
+        {
+          name: 'Gabriel Torres',
+          discipline: 'Web, Mobile & AI Engineering',
+          focus: 'Astro, React, and React Native with measured performance and accessibility.',
+        },
+        {
+          name: 'Ariana Paredes',
+          discipline: 'Strategy & Product Management',
+          focus: 'Scope, priorities, and weekly delivery without surprises.',
+        },
       ],
     },
     process: {
@@ -661,25 +795,25 @@ export const translations = {
           desc: 'Optimized deployment, full asset handoff, and post-launch support.',
         },
       ],
-      testimonialsTitle: 'What our partners say',
+      testimonialsTitle: 'Typical project scenarios',
+      testimonialsLead:
+        'The cases on this page are concept projects. These scenarios summarize the kind of problem we solve and how we approach it; they are not reviews attributed to clients.',
+      testimonialsLabel: 'Concept project',
       testimonials: [
         {
           quote:
-            'They turned our technical product into a clear brand and a fast website our international customers understood immediately.',
-          author: 'Carlos Méndez',
-          role: 'Founder & CEO · VeloPay (Sample)',
+            'Turning a technical product into a clear brand and a fast website our international customers understand immediately.',
+          scenario: 'B2B fintech · Identity + web',
         },
         {
           quote:
-            'Having branding, social content, and engineering in one team saved us months of vendor coordination.',
-          author: 'Laura Ríos',
-          role: 'Head of Growth · NexoAI (Sample)',
+            'Keeping branding, social content, and engineering in one team to avoid months of vendor coordination.',
+          scenario: 'SaaS · Content system + product',
         },
         {
           quote:
-            'Their AI-assisted prototyping let us validate three visual directions in days and ship with confidence.',
-          author: 'Diego Navarro',
-          role: 'Co-founder · TerraCraft (Sample)',
+            'Using AI-assisted prototyping to validate three visual directions in days and ship with confidence.',
+          scenario: 'Brand launch · Art direction',
         },
       ],
     },

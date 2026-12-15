@@ -1,0 +1,59 @@
+---
+/**
+ * Analytics loader.
+ *
+ * Renders nothing and makes no network request unless a provider is configured
+ * at build time. Set these in the environment (Netlify → Site settings →
+ * Environment variables) to activate measurement:
+ *
+ *   PUBLIC_GA_ID=G-XXXXXXXXXX
+ *   PUBLIC_PLAUSIBLE_DOMAIN=pixelagencia.com
+ *
+ * GA4 is loaded with Consent Mode v2 defaults denied, so it only sends
+ * cookieless pings until a consent banner sets `analytics_storage` to granted.
+ */
+const gaId = import.meta.env.PUBLIC_GA_ID;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+---
+
+{
+  gaId && (
+    <>
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+        });
+        gtag('js', new Date());
+        gtag('config', gaId, { anonymize_ip: true });
+      </script>
+      <script
+        is:inline
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+      />
+    </>
+  )
+}
+
+{
+  plausibleDomain && (
+    <script
+      is:inline
+      defer
+      data-domain={plausibleDomain}
+      src="https://plausible.io/js/script.tagged-events.js"
+    />
+  )
+}
+
+<script>
+  import '../scripts/analytics.ts';
+</script>

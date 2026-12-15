@@ -325,6 +325,7 @@ p {
   text-transform: uppercase;
   text-decoration: none;
   padding: 1rem 1.8rem;
+  min-height: 44px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   cursor: pointer;
@@ -398,5 +399,14 @@ p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .bd-halftone,
+  .bd-rings,
+  .bd-grain,
+  .bd-bokeh-violet,
+  .bd-bokeh-cyan {
+    animation: none !important;
+    transform: none !important;
   }
 }
