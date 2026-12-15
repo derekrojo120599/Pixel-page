@@ -8,6 +8,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].trust;
+// Keep the curated roster fixed to a balanced 3x3 grid; the total client count lives in the metrics strip above.
+const featuredClients = t.clients.slice(0, 9);
 ---
 
 <section class="trust surface-dark" aria-label={t.clientsLabel}>
@@ -24,7 +26,7 @@ const t = translations[locale].trust;
     <div class="clients-row">
       <span class="clients-label">{t.clientsLabel}</span>
       <ul class="clients-logos">
-        {t.clients.map((client) => (
+        {featuredClients.map((client) => (
           <li class="client-mark">
             <span class="client-name">{client.name}</span>
             <span class="client-country">{client.country}</span>
