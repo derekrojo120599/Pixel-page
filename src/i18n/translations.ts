@@ -333,6 +333,14 @@ export const translations = {
         { label: '03 · Código limpio', text: 'Ingeniería asistida con revisión humana estricta, pruebas y alto rendimiento.' },
         { label: '04 · Automatización', text: 'Integración real de LLMs, agentes y flujos internos en tus productos.' },
       ],
+      copilot: {
+        kicker: 'Copiloto · IA',
+        titleLead: 'Nuestro',
+        titleEnd: 'copiloto.',
+        lead: 'Es la cara de la capa de IA que trabaja con nosotros: prototipos, contenido y automatizaciones que aceleran cada entrega, con dirección y autoría del equipo.',
+        status: 'En línea',
+        alt: 'Mascota de PIXEL: robot blanco con ojos luminosos cian.',
+      },
       teamTitle: 'El equipo detrás de PIXEL',
       team: [
         {
@@ -747,6 +755,14 @@ export const translations = {
         { label: '03 · Clean Code', text: 'AI-accelerated builds backed by strict human code review and testing.' },
         { label: '04 · Automation', text: 'Production LLM integrations, agents, and internal workflows inside your product.' },
       ],
+      copilot: {
+        kicker: 'Copilot · AI',
+        titleLead: 'Our',
+        titleEnd: 'copilot.',
+        lead: 'The face of the AI layer that works alongside us: prototypes, content and automations that speed up every delivery — always directed and authored by the team.',
+        status: 'Online',
+        alt: 'PIXEL mascot: white robot with glowing cyan eyes.',
+      },
       teamTitle: 'The team behind PIXEL',
       team: [
         {

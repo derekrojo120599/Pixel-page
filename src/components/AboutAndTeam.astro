@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/translations';
 import { translations } from '../i18n/translations';
+import mascotPortrait from '../assets/mascot/mascot-portrait.webp';
 
 interface Props {
   locale: Locale;
@@ -81,6 +82,37 @@ const initials = (name: string) =>
             <p>{item.text}</p>
           </div>
         ))}
+      </div>
+    </div>
+
+    <div class="copilot-block">
+      <div class="copilot-copy">
+        <p class="copilot-kicker">{t.copilot.kicker}</p>
+        <h3 class="team-heading copilot-title" data-lines>
+          <span class="line-mask">
+            <span class="line-reveal">
+              <span class="w-thin-italic c-muted-dark">{t.copilot.titleLead}</span>{' '}
+              <span class="w-strong c-cyan">{t.copilot.titleEnd}</span>
+            </span>
+          </span>
+        </h3>
+        <p class="copilot-lead">{t.copilot.lead}</p>
+        <p class="copilot-status">
+          <span class="copilot-pulse" aria-hidden="true"></span>
+          <span>{t.copilot.status}</span>
+        </p>
+      </div>
+
+      <div class="copilot-figure">
+        <div class="copilot-glow" aria-hidden="true"></div>
+        <Image
+          src={mascotPortrait}
+          alt={t.copilot.alt}
+          widths={[240, 380, 560, 760]}
+          sizes="(min-width: 960px) 390px, (min-width: 560px) 45vw, 62vw"
+          class="copilot-img"
+          loading="lazy"
+        />
       </div>
     </div>
 
@@ -194,6 +226,107 @@ const initials = (name: string) =>
   .ai-step p {
     font-size: 0.92rem;
     color: rgba(247, 245, 250, 0.84);
+  }
+
+  .copilot-block {
+    padding-block: clamp(2.75rem, 5vw, 4rem);
+    border-bottom: 1px solid rgba(247, 245, 250, 0.18);
+    display: grid;
+    gap: 2rem;
+  }
+
+  .copilot-kicker {
+    margin-bottom: 0.85rem;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .copilot-title {
+    margin-bottom: 1.25rem;
+  }
+
+  .copilot-lead {
+    font-size: 1.0625rem;
+    color: rgba(247, 245, 250, 0.85);
+    max-width: 54ch;
+  }
+
+  .copilot-status {
+    margin-top: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: fit-content;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(247, 245, 250, 0.18);
+    background: rgba(11, 11, 11, 0.28);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(247, 245, 250, 0.82);
+  }
+
+  .copilot-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pixel-cyan);
+    box-shadow: 0 0 0 4px rgba(23, 206, 201, 0.18), 0 0 12px rgba(23, 206, 201, 0.9);
+    animation: copilot-pulse 2.4s ease-in-out infinite;
+  }
+
+  .copilot-figure {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    padding-block: 0.5rem;
+  }
+
+  .copilot-glow {
+    position: absolute;
+    z-index: 0;
+    width: min(115%, 460px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.26) 0%,
+      rgba(92, 22, 144, 0.18) 42%,
+      transparent 68%
+    );
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .copilot-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: clamp(230px, 25vw, 340px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
+    animation: copilot-bob 7s ease-in-out infinite;
+  }
+
+  @keyframes copilot-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes copilot-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.88); }
+    50% { opacity: 1; transform: scale(1); }
   }
 
   .team-block {
@@ -313,6 +446,19 @@ const initials = (name: string) =>
       grid-template-columns: 5fr 7fr;
       gap: 4.5rem;
       align-items: start;
+    }
+
+    .copilot-block {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4.5rem;
+      align-items: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copilot-img,
+    .copilot-pulse {
+      animation: none !important;
     }
   }
 </style>
