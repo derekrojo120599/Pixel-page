@@ -1,0 +1,149 @@
+---
+import { Image } from 'astro:assets';
+import mascotPresent from '../assets/mascot/mascot-present.webp';
+import mascotOperator from '../assets/mascot/mascot-operator.webp';
+import mascotWorking from '../assets/mascot/mascot-working.webp';
+import mascotListening from '../assets/mascot/mascot-listening.webp';
+import mascotChair from '../assets/mascot/mascot-chair.webp';
+
+export type MascotPose = 'present' | 'operator' | 'working' | 'listening' | 'pause';
+
+interface Props {
+  pose: MascotPose;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'auto' | 'low';
+  maskBottom?: boolean;
+  glow?: boolean;
+  glowTone?: 'balanced' | 'cyan' | 'violet';
+  float?: boolean;
+  class?: string;
+}
+
+const assets = {
+  present: mascotPresent,
+  operator: mascotOperator,
+  working: mascotWorking,
+  listening: mascotListening,
+  pause: mascotChair,
+} as const;
+
+const {
+  pose,
+  alt,
+  widths = [200, 320, 480, 720],
+  sizes = '(min-width: 960px) 340px, 60vw',
+  loading = 'lazy',
+  fetchpriority,
+  maskBottom = pose !== 'pause',
+  glow = true,
+  glowTone = 'balanced',
+  float = true,
+  class: className = '',
+} = Astro.props;
+
+const src = assets[pose];
+---
+
+<div
+  class:list={[
+    'mascot',
+    `mascot--${pose}`,
+    `mascot-glow--${glowTone}`,
+    { 'is-masked': maskBottom, 'is-floating': float },
+    className,
+  ]}
+>
+  {glow && <div class="mascot-glow" aria-hidden="true"></div>}
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    class="mascot-img"
+  />
+</div>
+
+<style>
+  .mascot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    width: 100%;
+  }
+
+  .mascot-glow {
+    position: absolute;
+    z-index: 0;
+    width: min(118%, 460px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(20px);
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.24) 0%,
+      rgba(92, 22, 144, 0.18) 44%,
+      transparent 70%
+    );
+    animation: mascot-breathe 6.5s ease-in-out infinite;
+  }
+
+  .mascot-glow--cyan .mascot-glow {
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.3) 0%,
+      rgba(92, 22, 144, 0.14) 48%,
+      transparent 72%
+    );
+  }
+
+  .mascot-glow--violet .mascot-glow {
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.18) 0%,
+      rgba(92, 22, 144, 0.28) 44%,
+      transparent 70%
+    );
+  }
+
+  .mascot-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.58));
+  }
+
+  .is-masked .mascot-img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  }
+
+  .is-floating .mascot-img {
+    animation: mascot-bob 7s ease-in-out infinite;
+  }
+
+  @keyframes mascot-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+
+  @keyframes mascot-breathe {
+    0%, 100% { opacity: 0.78; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mascot-img,
+    .mascot-glow {
+      animation: none !important;
+    }
+  }
+</style>

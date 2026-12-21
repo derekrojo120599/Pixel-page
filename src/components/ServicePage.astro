@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import FaqAndFooter from './FaqAndFooter.astro';
+import Mascot from './Mascot.astro';
 import {
   EMAIL_ADDRESS,
   SITE_NAME,
@@ -23,6 +24,8 @@ const canonicalPath = serviceHref(locale, service.slug);
 const alternatePath = serviceAltHref(locale, service.slug);
 const serviceHrefs = t.services.items.find((item) => item.slug === service.slug);
 const whatsappHref = whatsappUrl(locale, 'servicePage', serviceHrefs?.title ?? service.h1);
+const showCopilot = service.slug === 'ia';
+const m = t.mascot;
 const labels =
   locale === 'es'
     ? {
@@ -110,25 +113,42 @@ const faqSchema = {
         <div class="bd-grain"></div>
       </div>
 
-      <div class="container service-hero-inner">
-        <a href={`${locale === 'es' ? '/' : '/en/'}#services`} class="back-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-          <span>{labels.back}</span>
-        </a>
-
-        <p class="service-kicker">{service.kicker}</p>
-        <h1 class="display-lg service-title">{service.h1}</h1>
-        <p class="service-lead">{service.lead}</p>
-
-        <div class="service-hero-actions">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <span>{labels.cta}</span>
+      <div class:list={['container service-hero-layout', { 'has-copilot': showCopilot }]}>
+        <div class="service-hero-inner">
+          <a href={`${locale === 'es' ? '/' : '/en/'}#services`} class="back-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>{labels.back}</span>
           </a>
-          <a href={`mailto:${EMAIL_ADDRESS}`} class="service-mail">{EMAIL_ADDRESS}</a>
+
+          <p class="service-kicker">{service.kicker}</p>
+          <h1 class="display-lg service-title">{service.h1}</h1>
+          <p class="service-lead">{service.lead}</p>
+
+          <div class="service-hero-actions">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <span>{labels.cta}</span>
+            </a>
+            <a href={`mailto:${EMAIL_ADDRESS}`} class="service-mail">{EMAIL_ADDRESS}</a>
+          </div>
         </div>
+
+        {showCopilot && (
+          <div class="service-hero-copilot">
+            <Mascot
+              pose="working"
+              alt={m.alts.working}
+              widths={[240, 360, 520]}
+              sizes="(min-width: 960px) 320px, 60vw"
+              loading="eager"
+              glowTone="cyan"
+              class="service-copilot-mascot"
+            />
+            <p class="service-copilot-line">“{m.lines.ai}”</p>
+          </div>
+        )}
       </div>
     </section>
 
@@ -206,11 +226,39 @@ const faqSchema = {
     padding-bottom: clamp(4rem, 8vw, 6.5rem);
   }
 
+  .service-hero-layout {
+    display: grid;
+    gap: 2.5rem;
+  }
+
   .service-hero-inner {
     display: flex;
     flex-direction: column;
     gap: 1.4rem;
     max-width: 60rem;
+  }
+
+  .service-hero-copilot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .service-copilot-mascot {
+    max-width: clamp(210px, 24vw, 310px);
+  }
+
+  .service-copilot-line {
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(23, 206, 201, 0.28);
+    background: rgba(11, 11, 11, 0.55);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--pixel-cyan);
   }
 
   .back-link {
@@ -405,6 +453,12 @@ const faqSchema = {
   }
 
   @media (min-width: 960px) {
+    .service-hero-layout.has-copilot {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
     .service-columns {
       grid-template-columns: 7fr 4.5fr;
       gap: 4.5rem;

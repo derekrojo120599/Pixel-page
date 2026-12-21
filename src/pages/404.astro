@@ -1,8 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import mascotChair from '../assets/mascot/mascot-chair.webp';
+import Mascot from '../components/Mascot.astro';
+import { translations } from '../i18n/translations';
+
+const m = translations.es.mascot;
 ---
 
 <Layout
@@ -26,6 +28,7 @@ import mascotChair from '../assets/mascot/mascot-chair.webp';
           <span class="w-thin-italic c-cyan">no encontrada.</span>
         </h1>
         <p>La ruta que buscas no existe o fue movida. Vuelve al inicio para explorar Pixel.</p>
+        <p class="nf-voice">“{m.lines.notFound}”</p>
         <div class="nf-actions">
           <a href="/" class="btn btn-primary">Volver al inicio (ES)</a>
           <a href="/en/" class="btn btn-outline-dark">Go Home (EN)</a>
@@ -33,13 +36,14 @@ import mascotChair from '../assets/mascot/mascot-chair.webp';
       </div>
 
       <div class="nf-figure">
-        <div class="nf-glow" aria-hidden="true"></div>
-        <Image
-          src={mascotChair}
-          alt="Mascota de PIXEL: robot sentado en una silla gamer."
+        <Mascot
+          pose="pause"
+          alt={m.alts.pause}
           widths={[240, 360, 520, 700]}
           sizes="(min-width: 960px) 380px, 68vw"
-          class="nf-img"
+          loading="eager"
+          glowTone="violet"
+          class="nf-mascot"
         />
       </div>
     </div>
@@ -78,6 +82,14 @@ import mascotChair from '../assets/mascot/mascot-chair.webp';
     font-size: 1.05rem;
   }
 
+  .nf-copy .nf-voice {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--pixel-cyan);
+  }
+
   .nf-actions {
     display: flex;
     flex-wrap: wrap;
@@ -86,42 +98,12 @@ import mascotChair from '../assets/mascot/mascot-chair.webp';
   }
 
   .nf-figure {
-    position: relative;
     display: grid;
     place-items: center;
-    isolation: isolate;
   }
 
-  .nf-glow {
-    position: absolute;
-    z-index: 0;
-    width: min(110%, 460px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(23, 206, 201, 0.2) 0%,
-      rgba(92, 22, 144, 0.16) 45%,
-      transparent 68%
-    );
-    filter: blur(20px);
-    pointer-events: none;
-  }
-
-  .nf-img {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100%;
-    height: auto;
+  .nf-mascot {
     max-width: clamp(240px, 28vw, 400px);
-    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.7));
-    animation: nf-bob 7s ease-in-out infinite;
-  }
-
-  @keyframes nf-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
   }
 
   @media (min-width: 960px) {
@@ -129,12 +111,6 @@ import mascotChair from '../assets/mascot/mascot-chair.webp';
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: 4rem;
       align-items: center;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nf-img {
-      animation: none !important;
     }
   }
 </style>
