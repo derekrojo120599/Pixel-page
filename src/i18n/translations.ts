@@ -333,14 +333,6 @@ export const translations = {
         { label: '03 · Código limpio', text: 'Ingeniería asistida con revisión humana estricta, pruebas y alto rendimiento.' },
         { label: '04 · Automatización', text: 'Integración real de LLMs, agentes y flujos internos en tus productos.' },
       ],
-      copilot: {
-        kicker: 'Copiloto · IA',
-        titleLead: 'PIXEL',
-        titleEnd: 'Copilot.',
-        lead: 'Es la cara de la capa de IA que trabaja con nosotros: prototipos, contenido y automatizaciones que aceleran cada entrega, con dirección y autoría del equipo.',
-        status: 'En línea',
-        alt: 'PIXEL Copilot sosteniendo el cubo luminoso de PIXEL.',
-      },
       teamTitle: 'El equipo detrás de PIXEL',
       team: [
         {
@@ -466,25 +458,6 @@ export const translations = {
       contactLabel: 'Contacto directo',
       socialLabel: 'Redes y portafolio',
       coverage: 'Remoto · Startups & Clientes Internacionales',
-    },
-    mascot: {
-      name: 'PIXEL Copilot',
-      role: 'Copiloto · IA',
-      status: 'En línea',
-      lines: {
-        hero: '¿Te muestro cómo trabajo?',
-        operator: 'Operador de servicios',
-        ai: 'Yo acelero. Tú diriges.',
-        contact: '¿Hablamos?',
-        notFound: 'Esa ruta se apagó.',
-      },
-      alts: {
-        present: 'PIXEL Copilot saludando con la mano.',
-        operator: 'PIXEL Copilot operando un holograma abstracto de servicios.',
-        working: 'PIXEL Copilot sosteniendo el cubo luminoso de PIXEL.',
-        listening: 'PIXEL Copilot escuchando junto a una burbuja de chat.',
-        pause: 'PIXEL Copilot sentado en una silla gamer.',
-      },
     },
   },
   en: {
@@ -774,14 +747,6 @@ export const translations = {
         { label: '03 · Clean Code', text: 'AI-accelerated builds backed by strict human code review and testing.' },
         { label: '04 · Automation', text: 'Production LLM integrations, agents, and internal workflows inside your product.' },
       ],
-      copilot: {
-        kicker: 'Copilot · AI',
-        titleLead: 'PIXEL',
-        titleEnd: 'Copilot.',
-        lead: 'The face of the AI layer that works alongside us: prototypes, content and automations that speed up every delivery — always directed and authored by the team.',
-        status: 'Online',
-        alt: 'PIXEL Copilot holding the glowing PIXEL cube.',
-      },
       teamTitle: 'The team behind PIXEL',
       team: [
         {
@@ -907,25 +872,6 @@ export const translations = {
       contactLabel: 'Direct contact',
       socialLabel: 'Social & portfolio',
       coverage: 'Remote · Startups & International Clients',
-    },
-    mascot: {
-      name: 'PIXEL Copilot',
-      role: 'Copilot · AI',
-      status: 'Online',
-      lines: {
-        hero: 'Want to see how I work?',
-        operator: 'Services operator',
-        ai: 'I accelerate. You lead.',
-        contact: 'Shall we talk?',
-        notFound: 'That route went dark.',
-      },
-      alts: {
-        present: 'PIXEL Copilot waving hello.',
-        operator: 'PIXEL Copilot operating an abstract services hologram.',
-        working: 'PIXEL Copilot holding the glowing PIXEL cube.',
-        listening: 'PIXEL Copilot listening beside a chat bubble.',
-        pause: 'PIXEL Copilot sitting in a gaming chair.',
-      },
     },
   },
 } as const;

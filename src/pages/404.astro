@@ -1,10 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import Mascot from '../components/Mascot.astro';
-import { translations } from '../i18n/translations';
-
-const m = translations.es.mascot;
 ---
 
 <Layout
@@ -21,30 +17,15 @@ const m = translations.es.mascot;
       <div class="bd-grain"></div>
     </div>
     <div class="container nf-inner">
-      <div class="nf-copy">
-        <span class="nf-code tabular">404</span>
-        <h1 class="display-lg">
-          <span class="w-strong">Página</span>{' '}
-          <span class="w-thin-italic c-cyan">no encontrada.</span>
-        </h1>
-        <p>La ruta que buscas no existe o fue movida. Vuelve al inicio para explorar Pixel.</p>
-        <p class="nf-voice">“{m.lines.notFound}”</p>
-        <div class="nf-actions">
-          <a href="/" class="btn btn-primary">Volver al inicio (ES)</a>
-          <a href="/en/" class="btn btn-outline-dark">Go Home (EN)</a>
-        </div>
-      </div>
-
-      <div class="nf-figure">
-        <Mascot
-          pose="pause"
-          alt={m.alts.pause}
-          widths={[240, 360, 520, 700]}
-          sizes="(min-width: 960px) 380px, 68vw"
-          loading="eager"
-          glowTone="violet"
-          class="nf-mascot"
-        />
+      <span class="nf-code tabular">404</span>
+      <h1 class="display-lg">
+        <span class="w-strong">Página</span>{' '}
+        <span class="w-thin-italic c-cyan">no encontrada.</span>
+      </h1>
+      <p>La ruta que buscas no existe o fue movida. Vuelve al inicio para explorar Pixel.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Volver al inicio (ES)</a>
+        <a href="/en/" class="btn btn-outline-dark">Go Home (EN)</a>
       </div>
     </div>
   </main>
@@ -59,11 +40,6 @@ const m = translations.es.mascot;
   }
 
   .nf-inner {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .nf-copy {
     display: flex;
     flex-direction: column;
     gap: 1.4rem;
@@ -77,17 +53,9 @@ const m = translations.es.mascot;
     color: var(--pixel-cyan);
   }
 
-  .nf-copy p {
+  .nf-inner p {
     color: var(--fg-on-dark-muted);
     font-size: 1.05rem;
-  }
-
-  .nf-copy .nf-voice {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    font-style: italic;
-    color: var(--pixel-cyan);
   }
 
   .nf-actions {
@@ -95,22 +63,5 @@ const m = translations.es.mascot;
     flex-wrap: wrap;
     gap: 1rem;
     padding-top: 0.5rem;
-  }
-
-  .nf-figure {
-    display: grid;
-    place-items: center;
-  }
-
-  .nf-mascot {
-    max-width: clamp(240px, 28vw, 400px);
-  }
-
-  @media (min-width: 960px) {
-    .nf-inner {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 4rem;
-      align-items: center;
-    }
   }
 </style>
