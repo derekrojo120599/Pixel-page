@@ -133,6 +133,7 @@ export const translations = {
           tags: ['AI Workflows', 'Integraciones', 'Automatización'],
         },
         {
+          slug: 'produccion-audiovisual',
           title: 'Producción Audiovisual',
           desc: 'Videos de marca, spots, contenido para redes y cobertura de eventos: guion, rodaje y edición de punta a punta.',
           tags: ['Video de Marca', 'Guion y Rodaje', 'Edición & Motion'],
@@ -546,6 +547,7 @@ export const translations = {
           tags: ['AI Workflows', 'Integrations', 'Automation'],
         },
         {
+          slug: 'produccion-audiovisual',
           title: 'Audiovisual Production',
           desc: 'Brand films, spots, social content, and event coverage — from script and shoot to final edit.',
           tags: ['Brand Films', 'Script & Shoot', 'Edit & Motion'],

@@ -83,7 +83,6 @@ const marqueeItems =
         <article
           class={`service-row ${idx === 0 ? 'is-active' : ''}`}
           data-service-index={idx}
-          tabindex="0"
           data-stagger-item
         >
           <div class="service-icon" aria-hidden="true">
@@ -128,7 +127,7 @@ const marqueeItems =
   rows.forEach((row) => {
     const idx = row.getAttribute('data-service-index');
     row.addEventListener('mouseenter', () => activate(idx));
-    row.addEventListener('focus', () => activate(idx));
+    row.addEventListener('focusin', () => activate(idx));
   });
 </script>
 
@@ -147,7 +146,6 @@ const marqueeItems =
     align-items: center;
     gap: 1.5rem;
     animation: marquee-scroll 28s linear infinite;
-    will-change: transform;
   }
 
   .marquee-word {
@@ -290,7 +288,6 @@ const marqueeItems =
     padding-block: 2.1rem;
     padding-inline: 1.15rem;
     border-top: 1px solid var(--border-on-light);
-    cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease-out-expo),
       transform var(--dur-fast) var(--ease-out-expo);
@@ -302,7 +299,7 @@ const marqueeItems =
 
   .service-row.is-active {
     background-color: rgba(60, 11, 95, 0.055);
-    transform: translateX(8px);
+    box-shadow: inset 3px 0 0 var(--pixel-violet);
   }
 
   .service-icon {
@@ -332,7 +329,7 @@ const marqueeItems =
     font-size: 0.85rem;
     font-weight: 800;
     color: var(--pixel-violet);
-    opacity: 0.4;
+    opacity: 0.72;
   }
 
   .service-row.is-active .service-idx {
@@ -408,6 +405,10 @@ const marqueeItems =
   }
 
   @media (min-width: 960px) {
+    .service-row.is-active {
+      transform: translateX(8px);
+    }
+
     .services-grid {
       grid-template-columns: 5fr 7fr;
       gap: 4.5rem;

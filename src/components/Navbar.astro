@@ -27,9 +27,7 @@ const switchHref = langHref ?? t.langHref;
       <a href={`${base}#services`} data-label={t.services}><span>{t.services}</span></a>
       <a href={`${base}#work`} data-label={t.work}><span>{t.work}</span></a>
       <a href={`${base}#packages`} data-label={t.packages}><span>{t.packages}</span></a>
-      <a href={`${base}#process`} data-label={t.process}><span>{t.process}</span></a>
       <a href={`${base}#about`} data-label={t.about}><span>{t.about}</span></a>
-      <a href={`${base}#faq`} data-label={t.faq}><span>{t.faq}</span></a>
       <a href={`${base}#contact`} data-label={t.contact}><span>{t.contact}</span></a>
     </nav>
 
@@ -59,7 +57,7 @@ const switchHref = langHref ?? t.langHref;
   </div>
 
   <div id="mobile-menu" class="mobile-drawer" hidden>
-    <nav class="mobile-nav">
+    <nav class="mobile-nav" aria-label={locale === 'es' ? 'Navegación móvil' : 'Mobile navigation'}>
       <a href={`${base}#services`}>{t.services}</a>
       <a href={`${base}#work`}>{t.work}</a>
       <a href={`${base}#packages`}>{t.packages}</a>
@@ -76,16 +74,23 @@ const switchHref = langHref ?? t.langHref;
   const btn = document.querySelector('.menu-toggle');
   const drawer = document.getElementById('mobile-menu');
   if (btn && drawer) {
+    const closeMenu = (restoreFocus = false) => {
+      btn.setAttribute('aria-expanded', 'false');
+      drawer.hidden = true;
+      if (restoreFocus) btn.focus();
+    };
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
       drawer.hidden = open;
     });
     drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        btn.setAttribute('aria-expanded', 'false');
-        drawer.hidden = true;
-      });
+      link.addEventListener('click', () => closeMenu(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) {
+        closeMenu(true);
+      }
     });
   }
 </script>
@@ -180,7 +185,9 @@ const switchHref = langHref ?? t.langHref;
   }
 
   .nav-desktop a:hover span,
-  .nav-desktop a:hover::after {
+  .nav-desktop a:hover::after,
+  .nav-desktop a:focus-visible span,
+  .nav-desktop a:focus-visible::after {
     transform: translateY(-100%);
   }
 

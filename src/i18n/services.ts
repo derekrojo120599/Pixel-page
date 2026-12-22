@@ -234,6 +234,58 @@ export const servicePages: Record<Locale, ServicePageContent[]> = {
         },
       ],
     },
+    {
+      slug: 'produccion-audiovisual',
+      metaTitle: 'Producción audiovisual para marcas y campañas | PIXEL',
+      metaDescription:
+        'Videos de marca, spots, contenido vertical para redes y cobertura de eventos con guion, rodaje, edición y motion graphics de punta a punta.',
+      kicker: 'Servicio 05 · Audiovisual',
+      h1: 'Producción audiovisual pensada para distribuirse en cada canal.',
+      lead:
+        'Guion, rodaje y postproducción bajo una misma dirección creativa: entregamos piezas listas para landing, pauta digital y redes sin improvisar formatos al final.',
+      sections: [
+        {
+          heading: 'De una idea a un sistema de piezas',
+          body:
+            'No rodamos un solo video que queda guardado en la web. Planificamos el rodaje para extraer cortes horizontales, verticales, ganchos de anuncio y loops silenciosos de una sola jornada de producción.',
+        },
+        {
+          heading: 'Qué incluye la producción',
+          body:
+            'Trabajamos desde el concepto y el guion técnico hasta la edición, corrección de color, mezcla de audio y motion graphics alineados con tu brandbook y tipografía.',
+        },
+        {
+          heading: 'Cuándo conviene producir video',
+          body:
+            'En lanzamientos de producto, rondas comerciales, campañas de pauta o cobertura de eventos clave donde una foto estática no alcanza para explicar cómo funciona tu propuesta.',
+        },
+      ],
+      includes: [
+        'Concepto creativo, guion y plan de rodaje',
+        'Dirección y producción audiovisual',
+        'Edición, color y mezcla de audio',
+        'Motion graphics y subtítulos de marca',
+        'Versiones adaptadas (16:9, 9:16 y 1:1)',
+        'Archivos finales optimizados para web y redes',
+      ],
+      timeline: '2 – 4 semanas',
+      idealFor:
+        'Marcas y startups que necesitan video de lanzamiento, contenido recurrente o cobertura de eventos con estándar editorial.',
+      faqs: [
+        {
+          q: '¿Entregan cortes para redes sociales además del video principal?',
+          a: 'Sí. Planificamos las entregas por formato desde el guion para que recibas la pieza principal y sus adaptaciones verticales y de pauta.',
+        },
+        {
+          q: '¿Trabajan solo con material rodado o también edición y motion?',
+          a: 'Ambos. Podemos encargarnos de la producción completa o editar y animar material ya grabado por tu equipo.',
+        },
+        {
+          q: '¿Incluyen subtítulos y música con licencia?',
+          a: 'Sí. Todos los entregables incluyen música licenciada para uso comercial y subtítulos diseñados según la identidad de tu marca.',
+        },
+      ],
+    },
   ],
   en: [
     {
@@ -441,6 +493,58 @@ export const servicePages: Record<Locale, ServicePageContent[]> = {
         {
           q: 'What happens when the model is wrong?',
           a: 'Every flow defines what is verified automatically, what requires human review, and how the experience degrades.',
+        },
+      ],
+    },
+    {
+      slug: 'produccion-audiovisual',
+      metaTitle: 'Audiovisual production for brands and campaigns | PIXEL',
+      metaDescription:
+        'Brand films, spots, vertical social video, and event coverage — script, shoot, editing, and motion graphics built for every channel.',
+      kicker: 'Service 05 · Audiovisual',
+      h1: 'Audiovisual production designed to ship across every channel.',
+      lead:
+        'Script, shoot, and post-production under one creative direction: deliverables built for landing pages, paid ads, and social feeds without scrambling for cutdowns afterward.',
+      sections: [
+        {
+          heading: 'From one idea to a multi-format kit',
+          body:
+            'We do not shoot a single hero film that gathers dust. Every shoot is planned to pull horizontal edits, vertical reels, ad hooks, and silent web loops from one production day.',
+        },
+        {
+          heading: 'What production covers',
+          body:
+            'We handle concept and shot list through editing, color grading, audio mixing, and motion graphics aligned with your brandbook and typography.',
+        },
+        {
+          heading: 'When video pays off',
+          body:
+            'Product launches, commercial pitches, paid campaigns, and key events where a static image cannot explain how your offering works.',
+        },
+      ],
+      includes: [
+        'Creative concept, script, and shot list',
+        'Direction and audiovisual production',
+        'Editing, color grading, and audio mix',
+        'Brand motion graphics and captions',
+        'Aspect-ratio cutdowns (16:9, 9:16, 1:1)',
+        'Final exports optimized for web and social',
+      ],
+      timeline: '2 – 4 weeks',
+      idealFor:
+        'Brands and startups that need launch films, recurring social video, or event coverage with editorial polish.',
+      faqs: [
+        {
+          q: 'Do you deliver social cutdowns alongside the main film?',
+          a: 'Yes. Formats are scoped in the script so you get the hero piece plus vertical and paid-ad cutdowns from the same shoot.',
+        },
+        {
+          q: 'Do you only handle full shoots, or editing and motion too?',
+          a: 'Both. We can run end-to-end production or edit and animate footage your team already captured.',
+        },
+        {
+          q: 'Are captions and licensed music included?',
+          a: 'Yes. Every delivery includes commercially licensed music and captions styled to match your brand identity.',
         },
       ],
     },

@@ -12,17 +12,23 @@ import { servicePages, serviceHref } from '../i18n/services';
 
 interface Props {
   locale: Locale;
+  langHref?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, langHref } = Astro.props;
 const faq = translations[locale].faq;
 const footer = translations[locale].footer;
 const nav = translations[locale].nav;
 const services = translations[locale].services;
 const base = nav.homeHref;
+const switchHref = langHref ?? nav.langHref;
 const whatsappHref = whatsappUrl(locale, 'footer');
 const year = new Date().getFullYear();
 const servicesLabel = locale === 'es' ? 'Servicios' : 'Services';
+const formLabels =
+  locale === 'es'
+    ? { name: 'Nombre', email: 'Correo', message: 'Proyecto' }
+    : { name: 'Name', email: 'Email', message: 'Project' };
 ---
 
 <section class="faq-section surface-dark diag-top-dark" id="faq">
@@ -96,9 +102,18 @@ const servicesLabel = locale === 'es' ? 'Servicios' : 'Services';
         </p>
 
         <h3>{footer.formTitle}</h3>
-        <input type="text" name="name" required placeholder={footer.formName} aria-label={footer.formName} />
-        <input type="email" name="email" required placeholder={footer.formEmail} aria-label={footer.formEmail} />
-        <textarea name="message" rows="3" required placeholder={footer.formNeed} aria-label={footer.formNeed}></textarea>
+        <div class="form-field">
+          <label for="contact-name">{formLabels.name}</label>
+          <input id="contact-name" type="text" name="name" required autocomplete="name" placeholder={footer.formName} />
+        </div>
+        <div class="form-field">
+          <label for="contact-email">{formLabels.email}</label>
+          <input id="contact-email" type="email" name="email" required autocomplete="email" placeholder={footer.formEmail} />
+        </div>
+        <div class="form-field">
+          <label for="contact-message">{formLabels.message}</label>
+          <textarea id="contact-message" name="message" rows="3" required placeholder={footer.formNeed}></textarea>
+        </div>
         <button type="submit" class="btn btn-outline-dark form-submit">{footer.formSubmit}</button>
         <p class="form-status" id="pixel-form-status" aria-live="polite"></p>
       </form>
@@ -138,7 +153,7 @@ const servicesLabel = locale === 'es' ? 'Servicios' : 'Services';
           <ul>
             <li><a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="tabular">WhatsApp · {WHATSAPP_NUMBER_DISPLAY}</a></li>
             <li><a href={`mailto:${EMAIL_ADDRESS}`}>{EMAIL_ADDRESS}</a></li>
-            <li><a href={nav.langHref}>{locale === 'es' ? 'English (EN)' : 'Español (ES)'}</a></li>
+            <li><a href={switchHref}>{locale === 'es' ? 'English (EN)' : 'Español (ES)'}</a></li>
           </ul>
         </div>
       </div>
@@ -288,6 +303,21 @@ const servicesLabel = locale === 'es' ? 'Servicios' : 'Services';
     font-size: 1rem;
     font-weight: 700;
     margin-bottom: 0.25rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .form-field label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-on-dark-muted);
   }
 
   .quick-form input,

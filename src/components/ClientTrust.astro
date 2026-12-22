@@ -106,11 +106,6 @@ const featuredClients = t.clients.slice(0, 9);
     gap: 0.75rem;
     padding-block: 0.7rem;
     border-bottom: 1px solid rgba(247, 245, 250, 0.08);
-    transition: border-color var(--dur-fast) ease;
-  }
-
-  .client-mark:hover {
-    border-bottom-color: rgba(23, 206, 201, 0.4);
   }
 
   .client-name {
@@ -119,11 +114,6 @@ const featuredClients = t.clients.slice(0, 9);
     font-weight: 600;
     letter-spacing: -0.01em;
     color: rgba(247, 245, 250, 0.9);
-    transition: color var(--dur-fast) ease;
-  }
-
-  .client-mark:hover .client-name {
-    color: var(--fg-on-dark);
   }
 
   .client-country {
@@ -132,11 +122,6 @@ const featuredClients = t.clients.slice(0, 9);
     letter-spacing: 0.01em;
     color: var(--fg-on-dark-subtle);
     white-space: nowrap;
-    transition: color var(--dur-fast) ease;
-  }
-
-  .client-mark:hover .client-country {
-    color: var(--pixel-cyan);
   }
 
   @media (min-width: 560px) {

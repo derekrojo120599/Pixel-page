@@ -76,7 +76,6 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
               <span class="work-client">{item.client}</span>
               <span class="work-year tabular">{item.year}</span>
             </div>
-            <span class="work-badge">{conceptual.badge}</span>
             <h3>
               <a href={`${caseBase}${item.slug}/`} class="work-title-link">{item.title}</a>
             </h3>
@@ -158,24 +157,6 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
     border-left: 2px solid var(--border-on-dark);
   }
 
-  .work-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    width: fit-content;
-    margin-top: 0.5rem;
-    padding: 0.28rem 0.65rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-on-dark);
-    background: rgba(23, 206, 201, 0.08);
-    font-family: var(--font-display);
-    font-size: 0.66rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--pixel-cyan);
-  }
-
   .work-grid {
     display: grid;
     gap: 1.75rem;
@@ -195,7 +176,8 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
       transform var(--dur-mid) var(--ease-out-expo);
   }
 
-  .work-item:hover {
+  .work-item:hover,
+  .work-item:focus-within {
     border-color: var(--pixel-cyan);
     transform: translateY(-5px);
   }
@@ -218,7 +200,8 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
     transition: transform 720ms var(--ease-out-expo);
   }
 
-  .work-item:hover .work-photo {
+  .work-item:hover .work-photo,
+  .work-item:focus-within .work-photo {
     transform: scale(1.06);
   }
 
@@ -238,7 +221,8 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
     pointer-events: none;
   }
 
-  .work-item:hover .work-sweep {
+  .work-item:hover .work-sweep,
+  .work-item:focus-within .work-sweep {
     transform: translateX(110%);
   }
 
@@ -272,7 +256,8 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
     transition: opacity 320ms var(--ease-out-expo), transform 320ms var(--ease-out-expo);
   }
 
-  .work-item:hover .hover-badge {
+  .work-item:hover .hover-badge,
+  .work-item:focus-within .hover-badge {
     opacity: 1;
     transform: translateY(0);
   }
@@ -347,6 +332,7 @@ const caseBase = locale === 'es' ? '/proyectos/' : '/en/projects/';
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    min-height: 44px;
     font-family: var(--font-display);
     font-size: 0.78rem;
     font-weight: 700;
