@@ -50,38 +50,47 @@ window.addEventListener(
 );
 
 if (!prefersReducedMotion) {
-  // 3. Hero entrance choreography
+  // 3. Hero entrance choreography (defers until the one-shot intro finishes when active)
+  const heroEl = document.getElementById('top');
   const heroLines = document.querySelectorAll('#top .line-reveal');
   const heroFadeEls = document.querySelectorAll('#top [data-hero-fade]');
-  if (heroLines.length) {
-    gsap.fromTo(
-      heroLines,
-      { yPercent: 112, rotate: 2.4, opacity: 0 },
-      {
-        yPercent: 0,
-        rotate: 0,
-        opacity: 1,
-        duration: 1.05,
-        stagger: 0.1,
-        ease: 'power4.out',
-        clearProps: 'transform',
-      }
-    );
-  }
-  if (heroFadeEls.length) {
-    gsap.fromTo(
-      heroFadeEls,
-      { y: 24, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.9,
-        stagger: 0.1,
-        delay: 0.25,
-        ease: 'power3.out',
-        clearProps: 'transform',
-      }
-    );
+  const runHeroEntrance = () => {
+    if (heroLines.length) {
+      gsap.fromTo(
+        heroLines,
+        { yPercent: 112, rotate: 2.4, opacity: 0 },
+        {
+          yPercent: 0,
+          rotate: 0,
+          opacity: 1,
+          duration: 1.05,
+          stagger: 0.1,
+          ease: 'power4.out',
+          clearProps: 'transform',
+        }
+      );
+    }
+    if (heroFadeEls.length) {
+      gsap.fromTo(
+        heroFadeEls,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.1,
+          delay: 0.25,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        }
+      );
+    }
+  };
+
+  if (heroEl?.dataset.intro === 'playing') {
+    window.addEventListener('pixel:hero-reveal', runHeroEntrance, { once: true });
+  } else {
+    runHeroEntrance();
   }
 
   // 4. Desktop subtle Hero depth scrub on scroll

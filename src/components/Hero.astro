@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { Image } from 'astro:assets';
 import heroBg from '../assets/showcase/hero-bg.jpg';
 import logoCubeWhite from '../assets/brand/Recurso 6.png';
@@ -16,9 +18,19 @@ const stampText =
   locale === 'es'
     ? 'PIXEL AGENCIA CREATIVA · DISEÑO · WEB & IA · STARTUPS · '
     : 'PIXEL CREATIVE AGENCY · DESIGN · WEB & AI · STARTUPS · ';
+
+const publicDir = path.join(process.cwd(), 'public', 'video');
+const hasIntroWebm = fs.existsSync(path.join(publicDir, 'px01-intro.webm'));
+const hasIntroMp4 = fs.existsSync(path.join(publicDir, 'px01-intro.mp4'));
+const hasIntroVideo = hasIntroWebm || hasIntroMp4;
 ---
 
-<section class="hero surface-dark" id="top" data-section="hero">
+<section
+  class="hero surface-dark"
+  id="top"
+  data-section="hero"
+  data-intro={hasIntroVideo ? 'playing' : 'none'}
+>
   <div class="hero-bg" id="hero-bg" aria-hidden="true">
     <div class="hero-atmosphere"></div>
     <div class="hero-texture"></div>
@@ -32,6 +44,21 @@ const stampText =
       loading="eager"
       fetchpriority="high"
     />
+    {
+      hasIntroVideo && (
+        <video
+          id="hero-intro-video"
+          class="hero-intro-video"
+          muted
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        >
+          {hasIntroWebm && <source src="/video/px01-intro.webm" type="video/webm" />}
+          {hasIntroMp4 && <source src="/video/px01-intro.mp4" type="video/mp4" />}
+        </video>
+      )
+    }
     <div class="hero-scrim-bottom"></div>
     <div class="hero-scrim-top"></div>
     <div class="hero-scrim-left"></div>
@@ -93,6 +120,47 @@ const stampText =
 
 <script is:inline>
   const hero = document.getElementById('top');
+  const introVideo = document.getElementById('hero-intro-video');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // One-shot intro video: plays once per load, crossfades to the static 2K
+  // mascot near the end, and reveals the Hero copy via `pixel:hero-reveal`.
+  if (hero && introVideo instanceof HTMLVideoElement) {
+    let finished = false;
+    const finishIntro = () => {
+      if (finished) return;
+      finished = true;
+      hero.dataset.intro = 'done';
+      window.dispatchEvent(new CustomEvent('pixel:hero-reveal'));
+      setTimeout(() => {
+        introVideo.pause();
+      }, 650);
+    };
+
+    if (reducedMotion) {
+      finishIntro();
+    } else {
+      const safetyTimer = window.setTimeout(finishIntro, 7000);
+      const complete = () => {
+        window.clearTimeout(safetyTimer);
+        finishIntro();
+      };
+
+      introVideo.addEventListener('ended', complete, { once: true });
+      introVideo.addEventListener('error', complete, { once: true });
+      introVideo.addEventListener('timeupdate', () => {
+        if (introVideo.duration && introVideo.duration - introVideo.currentTime <= 0.45) {
+          complete();
+        }
+      });
+
+      const playPromise = introVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(complete);
+      }
+    }
+  }
+
   const spot = document.getElementById('hero-spot');
   const stage = document.getElementById('hero-stage');
   const bg = document.getElementById('hero-bg');
@@ -206,6 +274,43 @@ const stampText =
     background-size: 52px 52px;
     mask-image: radial-gradient(ellipse 70% 72% at 68% 48%, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 70% 72% at 68% 48%, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+  }
+
+  .hero-intro-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: var(--bg-dark);
+    opacity: 1;
+    transition: opacity 600ms var(--ease-out-expo), visibility 600ms linear;
+    z-index: 1;
+  }
+
+  .hero[data-intro='done'] .hero-intro-video {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .hero[data-intro='playing'] .hero-layout,
+  .hero[data-intro='playing'] .hero-meta,
+  .hero[data-intro='playing'] .hero-stage {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+  }
+
+  .hero[data-intro='done'] .hero-layout,
+  .hero[data-intro='done'] .hero-meta,
+  .hero[data-intro='done'] .hero-stage {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 650ms var(--ease-out-expo),
+      transform 750ms var(--ease-out-expo);
   }
 
   .hero-scrim-bottom {
