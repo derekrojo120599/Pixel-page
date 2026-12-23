@@ -96,18 +96,20 @@ const marqueeItems =
               <span class="service-idx tabular">0{idx + 1}</span>
             </div>
             <p>{item.desc}</p>
-            <ul class="service-tags">
-              {item.tags.map((tag) => (
-                <li>{tag}</li>
-              ))}
-            </ul>
-            <a href={serviceHref(locale, item.slug)} class="service-more">
-              <span>{serviceLinkLabel}</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </a>
+            <div class="service-footer">
+              <ul class="service-tags">
+                {item.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <a href={serviceHref(locale, item.slug)} class="service-more">
+                <span>{serviceLinkLabel}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </a>
+            </div>
           </div>
         </article>
       ))}
@@ -175,31 +177,36 @@ const marqueeItems =
   }
 
   .services {
-    padding-block: var(--section-y);
+    padding-block: clamp(3.25rem, 6vw, 5rem);
   }
 
   .services-grid {
     display: grid;
-    gap: 3rem;
+    gap: 2.25rem;
+  }
+
+  .section-heading {
+    font-size: clamp(2.2rem, 4.4vw, 4.1rem);
   }
 
   .section-intro {
-    margin-top: 1.4rem;
-    font-size: 1.05rem;
+    margin-top: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.52;
     color: var(--fg-on-light-muted);
   }
 
   .service-stage {
     display: none;
     position: relative;
-    margin-top: 2rem;
-    aspect-ratio: 4 / 3.8;
-    max-height: 360px;
+    margin-top: 1.4rem;
+    aspect-ratio: 16 / 10;
+    max-height: 270px;
     width: 100%;
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: var(--bg-dark);
-    box-shadow: 0 28px 56px -18px rgba(60, 11, 95, 0.38);
+    box-shadow: 0 24px 48px -18px rgba(60, 11, 95, 0.36);
   }
 
   .stage-panel {
@@ -283,10 +290,10 @@ const marqueeItems =
 
   .service-row {
     display: grid;
-    grid-template-columns: 44px 1fr;
-    gap: 1.25rem;
-    padding-block: 2.1rem;
-    padding-inline: 1.15rem;
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+    padding-block: 1.2rem;
+    padding-inline: 1rem;
     border-top: 1px solid var(--border-on-light);
     transition:
       background-color var(--dur-fast) var(--ease-out-expo),
@@ -303,8 +310,8 @@ const marqueeItems =
   }
 
   .service-icon {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--radius-sm);
     background: var(--pixel-violet);
     color: var(--pixel-cyan);
@@ -337,7 +344,7 @@ const marqueeItems =
   }
 
   .service-body h3 {
-    font-size: 1.4rem;
+    font-size: 1.22rem;
     font-weight: 700;
     color: var(--fg-on-light);
   }
@@ -352,19 +359,28 @@ const marqueeItems =
     text-underline-offset: 0.18em;
   }
 
+  .service-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.65rem;
+  }
+
   .service-more {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 44px;
-    margin-top: 0.6rem;
+    min-height: 36px;
     font-family: var(--font-display);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--pixel-violet);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .service-more:hover {
@@ -372,26 +388,28 @@ const marqueeItems =
   }
 
   .service-body p {
-    margin-top: 0.6rem;
+    margin-top: 0.35rem;
+    font-size: 0.94rem;
+    line-height: 1.48;
     color: var(--fg-on-light-muted);
   }
 
   .service-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
     list-style: none;
     padding: 0;
-    margin: 1rem 0 0;
+    margin: 0;
   }
 
   .service-tags li {
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    padding: 0.32rem 0.75rem;
+    padding: 0.24rem 0.65rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-on-light);
     color: var(--pixel-violet);

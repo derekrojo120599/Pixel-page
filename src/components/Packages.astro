@@ -8,12 +8,22 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].packages;
+
+function parsePrice(raw: string) {
+  const match = raw.match(/^([^\d$]+?)\s+(\$[\d,]+)\s*(.*)$/);
+  if (!match) return { prefix: '', amount: raw, suffix: '' };
+  return {
+    prefix: match[1].trim(),
+    amount: match[2].trim(),
+    suffix: match[3].trim(),
+  };
+}
 ---
 
 <section class="packages surface-light diag-top-light" id="packages">
   <div class="container">
     <div class="packages-header">
-      <h2 class="display-lg" data-lines>
+      <h2 class="display-lg packages-title" data-lines>
         <span class="line-mask"><span class="line-reveal w-strong c-violet">{t.titleLead}</span></span>
         <span class="line-mask"><span class="line-reveal w-thin-italic c-muted-light">{t.titleLight}</span></span>
         <span class="line-mask"><span class="line-reveal w-strong">{t.titleEnd}</span></span>
@@ -22,43 +32,57 @@ const t = translations[locale].packages;
     </div>
 
     <div class="tiers-grid" data-stagger>
-      {t.tiers.map((tier) => (
-        <article class={`tier-card ${tier.featured ? 'is-featured' : ''}`} data-stagger-item>
-          <div class="tier-top">
-            <span class="tier-tag">{tier.tag}</span>
-            {tier.featured && <span class="tier-badge">{t.popularBadge}</span>}
-          </div>
+      {t.tiers.map((tier) => {
+        const price = parsePrice(tier.priceFrom);
+        return (
+          <article class={`tier-card ${tier.featured ? 'is-featured' : ''}`} data-stagger-item>
+            <div class="tier-top">
+              <span class="tier-tag">{tier.tag}</span>
+              {tier.featured && <span class="tier-badge">{t.popularBadge}</span>}
+            </div>
 
-          <h3>{tier.name}</h3>
-          <div class="tier-price tabular">{tier.priceFrom}</div>
-          <div class="tier-time tabular">{tier.timeline}</div>
-          <p class="tier-ideal">{tier.ideal}</p>
+            <div class="tier-heading">
+              <h3>{tier.name}</h3>
+              <p class="tier-ideal">{tier.ideal}</p>
+            </div>
 
-          <ul class="tier-list">
-            {tier.features.map((feat) => (
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
+            <div class="tier-pricing">
+              <div class="tier-price-row tabular">
+                {price.prefix && <span class="tier-price-prefix">{price.prefix}</span>}
+                <span class="tier-price-amount">{price.amount}</span>
+                {price.suffix && <span class="tier-price-suffix">{price.suffix}</span>}
+              </div>
+              <span class="tier-time tabular">{tier.timeline}</span>
+            </div>
 
-          <a
-            href={whatsappUrl(locale, 'packages', tier.name)}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={`btn ${tier.featured ? 'btn-primary' : 'btn-dark'} tier-btn`}
-          >
-            <span>{t.ctaBtn}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </a>
-        </article>
-      ))}
+            <ul class="tier-list">
+              {tier.features.map((feat) => (
+                <li>
+                  <span class="tier-check" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={whatsappUrl(locale, 'packages', tier.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`btn ${tier.featured ? 'btn-primary' : 'btn-dark'} tier-btn`}
+            >
+              <span>{t.ctaBtn}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </a>
+          </article>
+        );
+      })}
     </div>
 
     <p class="tier-note">{t.priceNote}</p>
@@ -72,7 +96,7 @@ const t = translations[locale].packages;
         href={whatsappUrl(locale, 'ai')}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary"
+        class="btn btn-primary ai-callout-btn"
         data-stagger-item
       >
         <span>{t.aiBannerBtn}</span>
@@ -83,49 +107,79 @@ const t = translations[locale].packages;
 
 <style>
   .packages {
-    padding-bottom: var(--section-y);
+    padding-top: clamp(4.5rem, 7vw, 6.25rem);
+    padding-bottom: clamp(4rem, 6.5vw, 5.5rem);
   }
 
   .packages-header {
     display: grid;
-    gap: 1.5rem;
-    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  .packages-title {
+    font-size: clamp(2.25rem, 4.4vw, 4.05rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
   }
 
   .packages-sub {
     color: var(--fg-on-light-muted);
-    font-size: 1.05rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 44ch;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(60, 11, 95, 0.2);
   }
 
   .tiers-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.5rem;
+    gap: 1.25rem;
     align-items: stretch;
   }
 
   .tier-card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 2rem;
-    border-radius: var(--radius-md);
+    gap: 1.15rem;
+    padding: 1.65rem 1.55rem 1.5rem;
+    border-radius: 1.15rem;
     background: var(--bg-white);
-    border: 1px solid var(--border-on-light);
+    border: 1px solid rgba(15, 11, 20, 0.09);
+    box-shadow: 0 1px 2px rgba(15, 11, 20, 0.03), 0 12px 28px -22px rgba(60, 11, 95, 0.2);
     color: var(--fg-on-light);
-    transition: transform var(--dur-mid) var(--ease-out-expo), border-color var(--dur-fast) ease;
+    transition:
+      transform var(--dur-mid) var(--ease-out-expo),
+      border-color var(--dur-fast) ease,
+      box-shadow var(--dur-mid) var(--ease-out-expo);
   }
 
   .tier-card:hover {
     transform: translateY(-4px);
-    border-color: var(--pixel-violet);
+    border-color: rgba(60, 11, 95, 0.35);
+    box-shadow: 0 18px 36px -22px rgba(60, 11, 95, 0.28);
   }
 
   .tier-card.is-featured {
-    background: var(--bg-dark);
+    background:
+      radial-gradient(circle at 88% 0%, rgba(0, 212, 212, 0.14), transparent 48%),
+      radial-gradient(circle at 12% 100%, rgba(124, 58, 237, 0.18), transparent 52%),
+      linear-gradient(165deg, #100c18 0%, #09080f 65%, #0a1216 100%);
     color: var(--fg-on-dark);
-    border-color: var(--pixel-cyan);
-    box-shadow: 0 26px 48px -20px rgba(60, 11, 95, 0.45);
+    border: 1px solid rgba(0, 212, 212, 0.42);
+    box-shadow:
+      0 24px 48px -22px rgba(24, 8, 44, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .tier-card.is-featured:hover {
+    border-color: rgba(0, 212, 212, 0.72);
+    box-shadow:
+      0 28px 54px -20px rgba(24, 8, 44, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   .tier-top {
@@ -133,13 +187,14 @@ const t = translations[locale].packages;
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
+    min-height: 1.55rem;
   }
 
   .tier-tag {
     font-family: var(--font-display);
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--pixel-violet);
   }
@@ -150,54 +205,33 @@ const t = translations[locale].packages;
 
   .tier-badge {
     font-family: var(--font-display);
-    font-size: 0.68rem;
+    font-size: 0.64rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0.3rem 0.7rem;
+    padding: 0.28rem 0.65rem;
     border-radius: var(--radius-pill);
     background: var(--pixel-cyan);
     color: var(--pixel-cyan-ink);
+    white-space: nowrap;
+  }
+
+  .tier-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
   }
 
   .tier-card h3 {
-    font-size: 1.5rem;
+    font-size: 1.32rem;
     font-weight: 800;
-  }
-
-  .tier-price {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-    color: var(--fg-on-light);
-    margin-top: -0.4rem;
-  }
-
-  .tier-card.is-featured .tier-price {
-    color: var(--fg-on-dark);
-  }
-
-  .tier-note {
-    margin-top: 1.25rem;
-    font-size: 0.82rem;
-    color: var(--fg-on-light-muted);
-  }
-
-  .tier-time {
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--pixel-violet);
-  }
-
-  .tier-card.is-featured .tier-time {
-    color: var(--pixel-cyan);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   .tier-ideal {
-    font-size: 0.94rem;
+    font-size: 0.87rem;
+    line-height: 1.48;
     color: var(--fg-on-light-muted);
   }
 
@@ -205,72 +239,171 @@ const t = translations[locale].packages;
     color: var(--fg-on-dark-muted);
   }
 
-  .tier-list {
-    list-style: none;
-    padding: 1rem 0 0;
-    margin: 0;
-    border-top: 1px solid var(--border-on-light);
+  .tier-pricing {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    flex: 1;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid rgba(15, 11, 20, 0.08);
+    border-bottom: 1px solid rgba(15, 11, 20, 0.08);
   }
 
-  .tier-card.is-featured .tier-list {
-    border-top-color: var(--border-on-dark);
+  .tier-card.is-featured .tier-pricing {
+    border-top-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .tier-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    line-height: 1;
+  }
+
+  .tier-price-prefix {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--fg-on-light-subtle);
+  }
+
+  .tier-card.is-featured .tier-price-prefix {
+    color: var(--fg-on-dark-subtle);
+  }
+
+  .tier-price-amount {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 2.5vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--fg-on-light);
+  }
+
+  .tier-card.is-featured .tier-price-amount {
+    color: var(--fg-on-dark);
+  }
+
+  .tier-price-suffix {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg-on-light-muted);
+  }
+
+  .tier-card.is-featured .tier-price-suffix {
+    color: var(--fg-on-dark-muted);
+  }
+
+  .tier-time {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(60, 11, 95, 0.07);
+    color: var(--pixel-violet);
+    white-space: nowrap;
+  }
+
+  .tier-card.is-featured .tier-time {
+    background: rgba(0, 212, 212, 0.12);
+    color: var(--pixel-cyan);
+  }
+
+  .tier-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.62rem;
+    flex: 1;
   }
 
   .tier-list li {
     display: flex;
     align-items: flex-start;
-    gap: 0.6rem;
-    font-size: 0.92rem;
+    gap: 0.58rem;
+    font-size: 0.88rem;
+    line-height: 1.42;
   }
 
-  .tier-list svg {
+  .tier-check {
     flex-shrink: 0;
-    margin-top: 0.25rem;
+    width: 19px;
+    height: 19px;
+    margin-top: 0.08rem;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(60, 11, 95, 0.09);
     color: var(--pixel-violet);
   }
 
-  .tier-card.is-featured .tier-list svg {
+  .tier-card.is-featured .tier-check {
+    background: rgba(0, 212, 212, 0.15);
     color: var(--pixel-cyan);
   }
 
   .tier-btn {
-    margin-top: 0.75rem;
+    margin-top: 0.35rem;
     width: 100%;
+    padding-top: 0.78rem;
+    padding-bottom: 0.78rem;
+  }
+
+  .tier-note {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--fg-on-light-subtle);
   }
 
   .ai-callout {
-    margin-top: 2rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border-radius: var(--radius-md);
-    background: var(--pixel-violet);
+    margin-top: 1.6rem;
+    padding: 1.35rem 1.75rem;
+    border-radius: 1.05rem;
+    background:
+      radial-gradient(circle at 92% 50%, rgba(0, 212, 212, 0.16), transparent 44%),
+      linear-gradient(125deg, #270740 0%, var(--pixel-violet) 58%, #1a0f33 100%);
     color: var(--fg-on-dark);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    box-shadow: 0 18px 36px -24px rgba(39, 7, 64, 0.5);
   }
 
   .ai-callout-copy h3 {
-    font-size: 1.25rem;
+    font-size: 1.12rem;
     font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   .ai-callout-copy p {
-    margin-top: 0.35rem;
-    color: rgba(247, 245, 250, 0.82);
-    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    color: rgba(247, 245, 250, 0.8);
+    font-size: 0.9rem;
+  }
+
+  .ai-callout-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   @media (min-width: 960px) {
     .packages-header {
-      grid-template-columns: 1.3fr 0.9fr;
+      grid-template-columns: 1.25fr 0.75fr;
       align-items: end;
       gap: 3rem;
+    }
+
+    .tiers-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .ai-callout {

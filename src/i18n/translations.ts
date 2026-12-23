@@ -81,7 +81,7 @@ export const translations = {
     conceptual: {
       badge: 'Proyecto conceptual',
       outcomeLabel: 'Objetivo del proyecto',
-      note: 'Los casos de esta página son proyectos conceptuales de portafolio: describen el problema y la solución que diseñamos, no resultados auditados. Nuestros clientes reales están listados arriba; los casos completos los compartimos en la primera llamada.',
+      note: 'Casos conceptuales de portafolio. Compartimos el trabajo real de nuestros clientes en la primera llamada.',
     },
     trust: {
       metrics: [
@@ -384,22 +384,22 @@ export const translations = {
       ],
       testimonialsTitle: 'Escenarios típicos de proyecto',
       testimonialsLead:
-        'Los casos de esta página son proyectos conceptuales. Estos escenarios resumen el tipo de problema que resolvemos y cómo lo abordamos; no son reseñas atribuidas a clientes.',
-      testimonialsLabel: 'Proyecto conceptual',
+        'Problemas frecuentes que resolvemos y cómo los abordamos en cada etapa.',
+      testimonialsLabel: 'Reto → Enfoque',
       testimonials: [
         {
-          quote:
-            'Traducir una idea técnica en una marca clara y una web rápida que nuestros clientes internacionales entiendan al instante.',
+          challenge: 'Una idea técnica difícil de explicar a clientes internacionales.',
+          approach: 'Marca clara y web rápida orientada a que entiendan el valor al instante.',
           scenario: 'Fintech B2B · Identidad + web',
         },
         {
-          quote:
-            'Tener branding, redes y desarrollo en un solo equipo para evitar meses de coordinación entre proveedores.',
+          challenge: 'Meses perdidos coordinando branding, redes y desarrollo por separado.',
+          approach: 'Un solo equipo integrando identidad, contenido y producto bajo un mismo criterio.',
           scenario: 'SaaS · Sistema de contenido + producto',
         },
         {
-          quote:
-            'Usar IA en prototipado para validar tres direcciones visuales en días y lanzar sin sorpresas.',
+          challenge: 'Invertir semanas en una sola dirección visual sin validar antes de lanzar.',
+          approach: 'Prototipado asistido con IA para validar tres caminos en días y lanzar con certeza.',
           scenario: 'Marca en lanzamiento · Dirección de arte',
         },
       ],
@@ -495,7 +495,7 @@ export const translations = {
     conceptual: {
       badge: 'Concept project',
       outcomeLabel: 'Project goal',
-      note: 'The cases on this page are concept portfolio projects: they describe the problem and the solution we designed, not audited results. Our real clients are listed above; we share the full case work on our first call.',
+      note: 'Conceptual portfolio cases. We walk through real client work on the first call.',
     },
     trust: {
       metrics: [
@@ -799,22 +799,22 @@ export const translations = {
       ],
       testimonialsTitle: 'Typical project scenarios',
       testimonialsLead:
-        'The cases on this page are concept projects. These scenarios summarize the kind of problem we solve and how we approach it; they are not reviews attributed to clients.',
-      testimonialsLabel: 'Concept project',
+        'Common challenges we solve and how we approach each one.',
+      testimonialsLabel: 'Challenge → Approach',
       testimonials: [
         {
-          quote:
-            'Turning a technical product into a clear brand and a fast website our international customers understand immediately.',
+          challenge: 'A technical product that feels hard to explain to global buyers.',
+          approach: 'Clear brand positioning and a fast website built for instant clarity.',
           scenario: 'B2B fintech · Identity + web',
         },
         {
-          quote:
-            'Keeping branding, social content, and engineering in one team to avoid months of vendor coordination.',
+          challenge: 'Months lost coordinating branding, content, and engineering separately.',
+          approach: 'One unified team aligning identity, content, and product end to end.',
           scenario: 'SaaS · Content system + product',
         },
         {
-          quote:
-            'Using AI-assisted prototyping to validate three visual directions in days and ship with confidence.',
+          challenge: 'Spending weeks on one visual direction without validating before launch.',
+          approach: 'AI-assisted prototyping to test three directions in days and ship with confidence.',
           scenario: 'Brand launch · Art direction',
         },
       ],

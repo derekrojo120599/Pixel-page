@@ -8,41 +8,97 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = translations[locale].process;
-const conceptual = translations[locale].conceptual;
+
+function splitScenario(raw: string) {
+  const parts = raw.split('·').map((part) => part.trim());
+  return {
+    sector: parts[0] || raw,
+    scope: parts.slice(1).join(' · '),
+  };
+}
 ---
 
 <section class="process surface-light" id="process">
   <div class="container">
-    <h2 class="display-lg process-heading" data-lines>
-      <span class="line-mask"><span class="line-reveal w-thin-italic c-muted-light">{locale === 'es' ? 'Cómo' : 'How we'}</span></span>
-      <span class="line-mask"><span class="line-reveal w-strong c-violet">{locale === 'es' ? 'trabajamos.' : 'build.'}</span></span>
-    </h2>
+    <div class="process-top">
+      <div class="process-header">
+        <span class="process-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          {locale === 'es' ? 'Proceso' : 'Process'}
+        </span>
+        <h2 class="display-lg process-heading" data-lines>
+          <span class="line-mask"><span class="line-reveal w-thin-italic c-muted-light">{locale === 'es' ? 'Cómo' : 'How we'}</span></span>
+          <span class="line-mask"><span class="line-reveal w-strong c-violet">{locale === 'es' ? 'trabajamos.' : 'build.'}</span></span>
+        </h2>
+      </div>
+      <p class="process-summary">
+        {locale === 'es'
+          ? 'Cuatro fases claras, entregas semanales visibles y cero sorpresas entre diseño y desarrollo.'
+          : 'Four clear phases, visible weekly deliveries, and zero friction between design and engineering.'}
+      </p>
+    </div>
 
-    <ol class="steps-grid" data-stagger>
-      {t.steps.map((step) => (
-        <li class="step-item" data-stagger-item>
-          <span class="step-num tabular">{step.num}</span>
-          <h3>{step.title}</h3>
-          <p>{step.desc}</p>
-        </li>
-      ))}
-    </ol>
+    <div class="steps-wrap">
+      <div class="steps-connector" aria-hidden="true"></div>
+      <ol class="steps-grid" data-stagger>
+        {t.steps.map((step) => (
+          <li class="step-item" data-stagger-item>
+            <div class="step-head">
+              <span class="step-num tabular">{step.num}</span>
+              <span class="step-arrow" aria-hidden="true">→</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
 
     <div class="testimonials-block">
-      <h3 class="testimonials-heading" data-lines>
-        <span class="line-mask"><span class="line-reveal w-strong">{t.testimonialsTitle}</span></span>
-      </h3>
-      <p class="testimonials-lead">{t.testimonialsLead}</p>
+      <div class="testimonials-header">
+        <div>
+          <span class="scenarios-badge">{t.testimonialsLabel}</span>
+          <h3 class="testimonials-heading" data-lines>
+            <span class="line-mask"><span class="line-reveal w-strong">{t.testimonialsTitle}</span></span>
+          </h3>
+        </div>
+        <p class="testimonials-lead">{t.testimonialsLead}</p>
+      </div>
+
       <div class="testimonials-grid" data-stagger>
-        {t.testimonials.map((item) => (
-          <blockquote class="quote-item" data-stagger-item>
-            <span class="quote-badge">{conceptual.badge}</span>
-            <p>“{item.quote}”</p>
-            <footer>
-              <strong>{item.scenario}</strong>
-            </footer>
-          </blockquote>
-        ))}
+        {t.testimonials.map((item, idx) => {
+          const meta = splitScenario(item.scenario);
+          return (
+            <article class="scenario-card" data-stagger-item>
+              <div class="scenario-top">
+                <span class="quote-sector">{meta.sector}</span>
+                <span class="quote-idx tabular">0{idx + 1}</span>
+              </div>
+
+              <div class="scenario-body">
+                <div class="scenario-block">
+                  <span class="scenario-label">{locale === 'es' ? 'Reto' : 'Challenge'}</span>
+                  <p class="scenario-challenge">{item.challenge}</p>
+                </div>
+
+                <div class="scenario-divider" aria-hidden="true">
+                  <span class="scenario-arrow">↓</span>
+                </div>
+
+                <div class="scenario-block">
+                  <span class="scenario-label is-approach">{locale === 'es' ? 'Enfoque' : 'Approach'}</span>
+                  <p class="scenario-approach">{item.approach}</p>
+                </div>
+              </div>
+
+              {meta.scope && (
+                <footer class="scenario-footer">
+                  <span class="quote-scope">{meta.scope}</span>
+                </footer>
+              )}
+            </article>
+          );
+        })}
       </div>
     </div>
   </div>
@@ -50,11 +106,64 @@ const conceptual = translations[locale].conceptual;
 
 <style>
   .process {
-    padding-bottom: var(--section-y);
+    padding-top: clamp(3.75rem, 6vw, 5.25rem);
+    padding-bottom: clamp(4rem, 6.5vw, 5.5rem);
+  }
+
+  .process-top {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  .process-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .process-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pixel-violet);
+  }
+
+  .eyebrow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--pixel-cyan);
   }
 
   .process-heading {
-    margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+    font-size: clamp(2.25rem, 4.4vw, 4rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+
+  .process-summary {
+    color: var(--fg-on-light-muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    max-width: 40ch;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(60, 11, 95, 0.2);
+  }
+
+  .steps-wrap {
+    position: relative;
+    padding-bottom: clamp(2.75rem, 4.5vw, 3.75rem);
+    border-bottom: 1px solid rgba(15, 11, 20, 0.09);
+  }
+
+  .steps-connector {
+    display: none;
   }
 
   .steps-grid {
@@ -63,70 +172,107 @@ const conceptual = translations[locale].conceptual;
     margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 2rem;
-    padding-bottom: clamp(3rem, 6vw, 5rem);
-    border-bottom: 1px solid var(--border-on-light);
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
   }
 
   .step-item {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding-top: 1.35rem;
-    border-top: 2px solid var(--pixel-violet);
-    transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo);
+    gap: 0.55rem;
+    padding: 1.35rem 1.3rem 1.4rem;
+    border-radius: 1rem;
+    background: var(--bg-white);
+    border: 1px solid rgba(15, 11, 20, 0.08);
+    box-shadow: 0 1px 2px rgba(15, 11, 20, 0.025), 0 10px 24px -22px rgba(60, 11, 95, 0.2);
+    transition:
+      transform var(--dur-mid) var(--ease-out-expo),
+      border-color var(--dur-fast) ease,
+      box-shadow var(--dur-mid) var(--ease-out-expo);
   }
 
   .step-item:hover {
-    border-top-color: var(--pixel-cyan);
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    border-color: rgba(60, 11, 95, 0.34);
+    box-shadow: 0 16px 32px -22px rgba(60, 11, 95, 0.28);
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
   }
 
   .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
     font-family: var(--font-display);
-    font-size: 0.85rem;
+    font-size: 0.76rem;
     font-weight: 800;
     color: var(--pixel-violet);
+    background: rgba(60, 11, 95, 0.07);
+    border: 1px solid rgba(60, 11, 95, 0.16);
+    transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  }
+
+  .step-item:hover .step-num {
+    background: var(--pixel-violet);
+    color: var(--fg-on-dark);
+    border-color: var(--pixel-violet);
+  }
+
+  .step-arrow {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: rgba(60, 11, 95, 0.28);
+    transition: color var(--dur-fast) ease, transform var(--dur-fast) ease;
+  }
+
+  .step-item:hover .step-arrow {
+    color: var(--pixel-cyan-ink);
+    transform: translateX(3px);
+  }
+
+  .step-item:last-child .step-arrow {
+    opacity: 0;
   }
 
   .step-item h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
     color: var(--fg-on-light);
   }
 
   .step-item p {
     color: var(--fg-on-light-muted);
-    font-size: 0.95rem;
+    font-size: 0.87rem;
+    line-height: 1.5;
   }
 
   .testimonials-block {
-    padding-top: clamp(2.75rem, 5vw, 4.5rem);
+    padding-top: clamp(2.5rem, 4.5vw, 3.5rem);
   }
 
-  .testimonials-heading {
-    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-    color: var(--fg-on-light);
-    margin-bottom: 2rem;
+  .testimonials-header {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(1.5rem, 2.8vw, 2.1rem);
   }
 
-  .testimonials-lead {
-    max-width: 62ch;
-    margin-top: -1rem;
-    margin-bottom: 2rem;
-    font-size: 0.86rem;
-    line-height: 1.6;
-    color: var(--fg-on-light-muted);
-    padding-left: 0.9rem;
-    border-left: 2px solid var(--border-on-light);
-  }
-
-  .quote-badge {
+  .scenarios-badge {
     display: inline-flex;
     width: fit-content;
-    padding: 0.26rem 0.6rem;
+    margin-bottom: 0.65rem;
+    padding: 0.25rem 0.65rem;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border-on-light);
+    background: rgba(60, 11, 95, 0.07);
+    border: 1px solid rgba(60, 11, 95, 0.14);
     font-family: var(--font-display);
     font-size: 0.64rem;
     font-weight: 800;
@@ -135,51 +281,180 @@ const conceptual = translations[locale].conceptual;
     color: var(--pixel-violet);
   }
 
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.75rem;
-  }
-
-  .quote-item {
-    margin: 0;
-    padding: 1.85rem;
-    border-radius: var(--radius-md);
-    background: var(--bg-white);
-    border: 1px solid var(--border-on-light);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.1rem;
-    transition: transform var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo);
-  }
-
-  .quote-item:hover {
-    transform: translateY(-4px);
-    border-color: var(--pixel-violet);
-  }
-
-  .quote-item p {
-    font-size: 1rem;
-    line-height: 1.55;
+  .testimonials-heading {
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
     color: var(--fg-on-light);
   }
 
-  .quote-item footer {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
+  .testimonials-lead {
+    max-width: 46ch;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--fg-on-light-muted);
+    padding-left: 1rem;
+    border-left: 2px solid rgba(60, 11, 95, 0.2);
   }
 
-  .quote-item strong {
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .scenario-card {
+    padding: 1.35rem 1.4rem 1.25rem;
+    border-radius: 1.05rem;
+    background: var(--bg-white);
+    border: 1px solid rgba(15, 11, 20, 0.08);
+    box-shadow: 0 1px 2px rgba(15, 11, 20, 0.025), 0 12px 26px -22px rgba(60, 11, 95, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition:
+      transform var(--dur-mid) var(--ease-out-expo),
+      border-color var(--dur-fast) ease,
+      box-shadow var(--dur-mid) var(--ease-out-expo);
+  }
+
+  .scenario-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(60, 11, 95, 0.34);
+    box-shadow: 0 18px 34px -22px rgba(60, 11, 95, 0.26);
+  }
+
+  .scenario-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .quote-idx {
     font-family: var(--font-display);
-    font-size: 0.92rem;
+    font-size: 0.7rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--fg-on-light-subtle);
+  }
+
+  .scenario-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .scenario-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .scenario-label {
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-on-light-subtle);
+  }
+
+  .scenario-label.is-approach {
     color: var(--pixel-violet);
   }
 
-  .quote-item span {
-    font-size: 0.82rem;
+  .scenario-challenge {
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: var(--fg-on-light-muted);
+  }
+
+  .scenario-approach {
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--fg-on-light);
+  }
+
+  .scenario-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scenario-divider::before,
+  .scenario-divider::after {
+    content: '';
+    height: 1px;
+    background: rgba(15, 11, 20, 0.08);
+    flex: 1;
+  }
+
+  .scenario-arrow {
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--pixel-violet);
+    opacity: 0.65;
+  }
+
+  .scenario-footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(15, 11, 20, 0.07);
+    display: flex;
+    align-items: center;
+  }
+
+  .quote-sector {
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(60, 11, 95, 0.08);
+    color: var(--pixel-violet);
+  }
+
+  .quote-scope {
+    font-size: 0.78rem;
+    font-weight: 600;
     color: var(--fg-on-light-subtle);
+  }
+
+  @media (min-width: 960px) {
+    .process-top {
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .steps-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .steps-connector {
+      display: block;
+      position: absolute;
+      left: 2rem;
+      right: 2rem;
+      top: 2.35rem;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(60, 11, 95, 0.28), rgba(0, 212, 212, 0.35), rgba(60, 11, 95, 0.28));
+      z-index: 0;
+    }
+
+    .testimonials-header {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>
