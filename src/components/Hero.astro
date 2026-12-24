@@ -494,6 +494,31 @@ const hasIntroVideo = hasIntroWebm || hasIntroMp4;
   }
 
   @media (max-width: 559px) {
+    .hero {
+      padding-top: 5.5rem;
+    }
+
+    .hero-content {
+      gap: 1.15rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-wrap: balance;
+    }
+
+    .hero-title {
+      font-size: clamp(1.78rem, 7.9vw, 2.5rem);
+      line-height: 1.05;
+      max-width: none;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
     .hero-meta {
       flex-direction: column;
       align-items: flex-start;
