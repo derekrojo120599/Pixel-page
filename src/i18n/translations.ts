@@ -49,9 +49,9 @@ export function whatsappUrl(locale: Locale, context: WhatsAppContext = 'default'
 export const translations = {
   es: {
     meta: {
-      title: 'PIXEL Agencia Creativa — Branding, Diseño, Web/Mobile e IA',
+      title: 'PIXEL — Agencia de Branding, Desarrollo Web, Apps e IA',
       description:
-        'Agencia creativa full-service para startups y clientes internacionales. Branding, identidad visual, desarrollo web y mobile, contenido y flujos con IA.',
+        'Agencia creativa para startups y empresas. Branding, identidad visual, desarrollo web, apps móviles y automatización con IA. Respuesta en menos de 24 h.',
     },
     nav: {
       services: 'Servicios',
@@ -67,12 +67,12 @@ export const translations = {
       homeHref: '/',
     },
     hero: {
-      eyebrow: 'Agencia creativa · Branding, desarrollo web y apps',
-      headlineLead: 'Diseño y código',
-      headlineLight: 'con pulso creativo',
-      headlineEnd: 'y precisión en IA.',
+      eyebrow: 'Agencia digital · Branding, web, apps e IA',
+      headlineLead: 'Marcas y software',
+      headlineLight: 'hechos para crecer',
+      headlineEnd: 'con diseño e IA.',
       subtitle:
-        'Construimos marcas, productos web y apps móviles para startups y equipos globales. De la identidad visual al despliegue, con procesos potenciados por inteligencia artificial.',
+        'Diseñamos tu identidad visual y desarrollamos tu web o app móvil de principio a fin. Entregamos más rápido con procesos apoyados en inteligencia artificial.',
       ctaPrimary: 'Iniciar por WhatsApp',
       ctaSecondary: 'Ver proyectos',
       metaRight: 'BRANDING · WEB & MOBILE · IA',
@@ -475,9 +475,9 @@ export const translations = {
   },
   en: {
     meta: {
-      title: 'PIXEL Creative Agency — Branding, Design, Web/Mobile & AI',
+      title: 'PIXEL — Branding, Web Development, Mobile Apps & AI Agency',
       description:
-        'Full-service creative agency for startups and international clients. Branding, visual identity, web & mobile development, content, and AI-powered workflows.',
+        'Creative agency for startups and global teams. Branding, visual identity, web and mobile development, and applied AI workflows. Reply in under 24 hours.',
     },
     nav: {
       services: 'Services',
@@ -493,12 +493,12 @@ export const translations = {
       homeHref: '/en/',
     },
     hero: {
-      eyebrow: 'Creative agency · Branding, web development & apps',
-      headlineLead: 'Design and code',
-      headlineLight: 'with creative pulse',
-      headlineEnd: 'and AI precision.',
+      eyebrow: 'Digital agency · Branding, web, apps & AI',
+      headlineLead: 'Brands & software',
+      headlineLight: 'built to scale',
+      headlineEnd: 'with design & AI.',
       subtitle:
-        'We craft brands, web products, and mobile apps for startups and global teams. From visual identity to production launch, accelerated by applied AI.',
+        'We design your visual identity and build your website or mobile app end to end. Faster delivery through applied AI workflows.',
       ctaPrimary: 'Chat on WhatsApp',
       ctaSecondary: 'Explore selected work',
       metaRight: 'BRANDING · WEB & MOBILE · AI',

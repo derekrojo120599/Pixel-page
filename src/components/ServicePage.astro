@@ -76,8 +76,8 @@ const serviceSchema = {
   serviceType: serviceHrefs?.title ?? service.h1,
   description: service.metaDescription,
   url: new URL(canonicalPath, SITE_URL).href,
-  provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-  areaServed: ['United States', 'Latin America', 'Europe'],
+  provider: { '@id': `${SITE_URL}/#organization` },
+  areaServed: ['Venezuela', 'Spain', 'Argentina', 'United States', 'Latin America', 'Europe'],
   availableLanguage: ['es', 'en'],
 };
 

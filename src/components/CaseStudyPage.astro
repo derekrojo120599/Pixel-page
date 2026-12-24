@@ -69,14 +69,14 @@ const caseSchema = {
   abstract: item.challenge,
   dateCreated: item.year,
   inLanguage: locale,
-  creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  creator: { '@id': `${SITE_URL}/#organization` },
   about: item.industry,
   url: new URL(canonicalPath, SITE_URL).href,
 };
 ---
 
 <Layout
-  title={`${item.clientName} — ${SITE_NAME}`}
+  title={`${item.clientName}: ${item.scope} | PIXEL`}
   description={item.summary}
   locale={locale}
   canonicalPath={canonicalPath}

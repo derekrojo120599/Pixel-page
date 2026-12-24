@@ -35,7 +35,7 @@ const organization = {
   logo: new URL('/apple-touch-icon.png', SITE_URL).href,
   priceRange: '$$',
   telephone: '+58 412-068-6347',
-  areaServed: ['Venezuela', 'Spain', 'Argentina'],
+  areaServed: ['Venezuela', 'Spain', 'Argentina', 'United States', 'Latin America', 'Europe'],
   knowsLanguage: ['es', 'en'],
   makesOffer: translations[locale].services.items.map((service) => ({
     '@type': 'Offer',
@@ -46,6 +46,16 @@ const organization = {
       url: new URL(locale === 'es' ? `/servicios/${service.slug}/` : `/en/services/${service.slug}/`, SITE_URL).href,
     },
   })),
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  inLanguage: locale,
+  publisher: { '@id': `${SITE_URL}/#organization` },
 };
 
 const faqPage = {
@@ -65,7 +75,7 @@ const faqPage = {
   locale={locale}
   canonicalPath={canonicalPath}
   alternatePath={alternatePath}
-  jsonLd={[organization, faqPage]}
+  jsonLd={[organization, website, faqPage]}
   analytics={{ view: 'home' }}
 >
   <Navbar locale={locale} />

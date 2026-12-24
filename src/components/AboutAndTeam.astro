@@ -97,7 +97,7 @@ const initials = (name: string) =>
                 {photo ? (
                   <Image
                     src={photo}
-                    alt={member.name}
+                    alt={`${member.name} — ${member.discipline}`}
                     widths={[220, 320, 520]}
                     sizes="(min-width: 960px) 22vw, (min-width: 600px) 45vw, 45vw"
                     class="avatar-photo"
