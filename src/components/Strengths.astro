@@ -1,0 +1,394 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].strengths;
+---
+
+<section class="strengths" id="strengths">
+  <div class="strengths-backdrop" aria-hidden="true">
+    <div class="strengths-aurora strengths-aurora-cyan"></div>
+    <div class="strengths-aurora strengths-aurora-violet"></div>
+    <div class="strengths-aurora strengths-aurora-accent"></div>
+    <div class="strengths-dots"></div>
+    <div class="strengths-rings"></div>
+  </div>
+
+  <div class="container">
+    <header class="strengths-header">
+      <span class="strengths-eyebrow">
+        <span class="strengths-eyebrow-dot" aria-hidden="true"></span>
+        {t.eyebrow}
+      </span>
+
+      <h2 class="strengths-heading" data-lines>
+        <span class="line-mask">
+          <span class="line-reveal">
+            <span class="w-strong">{t.titleStrong}</span>{' '}
+            <span class="w-thin-italic strengths-title-soft">{t.titleLight}</span>
+          </span>
+        </span>
+        <span class="line-mask">
+          <span class="line-reveal">
+            <span class="w-strong">{t.titleEnd}</span><span class="strengths-period" aria-hidden="true"></span>
+          </span>
+        </span>
+      </h2>
+    </header>
+
+    <ul class="strengths-list" data-stagger>
+      {t.items.map((item, idx) => (
+        <li class="strengths-row" data-stagger-item>
+          <span class="strengths-idx tabular" aria-hidden="true">0{idx + 1}</span>
+          <span class="strengths-verb">{item.verb}</span>
+          <span class="strengths-detail-wrap">
+            <span class="strengths-detail">{item.detail}</span>
+            <span class="strengths-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="8 7 17 7 17 16" />
+              </svg>
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .strengths {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1b042e 0%, #3c0b5f 48%, #1f0a3a 100%);
+    color: var(--fg-on-dark);
+    padding-top: clamp(5rem, 9vw, 7.75rem);
+    padding-bottom: clamp(5rem, 9vw, 7.75rem);
+    border-top: 1px solid rgba(23, 206, 201, 0.2);
+    border-bottom: 1px solid rgba(247, 245, 250, 0.14);
+  }
+
+  .strengths-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .strengths-aurora {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(10px);
+    will-change: transform;
+  }
+
+  .strengths-aurora-cyan {
+    width: 56vmax;
+    height: 46vmax;
+    top: -18vmax;
+    right: -12vmax;
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.42) 0%,
+      rgba(23, 206, 201, 0.14) 42%,
+      transparent 72%
+    );
+    animation: strengths-drift-a 16s ease-in-out infinite alternate;
+  }
+
+  .strengths-aurora-violet {
+    width: 52vmax;
+    height: 52vmax;
+    bottom: -24vmax;
+    left: -14vmax;
+    background: radial-gradient(
+      circle,
+      rgba(139, 61, 255, 0.45) 0%,
+      rgba(92, 22, 144, 0.2) 45%,
+      transparent 74%
+    );
+    animation: strengths-drift-b 20s ease-in-out infinite alternate;
+  }
+
+  .strengths-aurora-accent {
+    width: 34vmax;
+    height: 34vmax;
+    top: 30%;
+    left: 42%;
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.18) 0%,
+      rgba(139, 61, 255, 0.14) 45%,
+      transparent 72%
+    );
+    animation: strengths-drift-a 22s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes strengths-drift-a {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(-36px, 28px) scale(1.12);
+    }
+  }
+
+  @keyframes strengths-drift-b {
+    0% {
+      transform: translate(0, 0) scale(1.02);
+    }
+    100% {
+      transform: translate(42px, -24px) scale(1.14);
+    }
+  }
+
+  .strengths-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(247, 245, 250, 0.2) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 88% 82% at 62% 48%, #000 18%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 82% at 62% 48%, #000 18%, transparent 80%);
+    opacity: 0.52;
+  }
+
+  .strengths-rings {
+    position: absolute;
+    width: 72vmax;
+    height: 72vmax;
+    top: -26vmax;
+    right: -20vmax;
+    border-radius: 9999px;
+    background-image: repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(23, 206, 201, 0.22) 0 1px,
+      transparent 1px 40px
+    );
+    mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+    opacity: 0.6;
+  }
+
+  .strengths-header {
+    display: grid;
+    gap: 1.15rem;
+    margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
+  }
+
+  .strengths-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--pixel-cyan);
+  }
+
+  .strengths-eyebrow-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--pixel-cyan);
+    box-shadow:
+      0 0 0 4px rgba(23, 206, 201, 0.22),
+      0 0 16px rgba(23, 206, 201, 0.7);
+  }
+
+  .strengths-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5.1vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--fg-on-dark);
+  }
+
+  .strengths-title-soft {
+    color: rgba(247, 245, 250, 0.8);
+  }
+
+  .strengths-period {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.08em;
+    vertical-align: baseline;
+    border-radius: 0.03em;
+    background-color: var(--pixel-cyan);
+    box-shadow: 0 0 18px rgba(23, 206, 201, 0.65);
+  }
+
+  .strengths-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(247, 245, 250, 0.18);
+  }
+
+  .strengths-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(2.75rem, 4.5vw, 4.5rem) minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem clamp(1.25rem, 3vw, 2.75rem);
+    padding-block: clamp(1.85rem, 3.4vw, 2.75rem);
+    border-bottom: 1px solid rgba(247, 245, 250, 0.18);
+    transition: background-color 360ms var(--ease-out-expo);
+  }
+
+  .strengths-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(23, 206, 201, 0.09) 0%,
+      rgba(139, 61, 255, 0.08) 55%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 360ms var(--ease-out-expo);
+  }
+
+  .strengths-row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pixel-cyan) 0%, #c084fc 100%);
+    box-shadow: 0 0 14px rgba(23, 206, 201, 0.55);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 420ms var(--ease-out-expo);
+  }
+
+  .strengths-row:hover::before {
+    opacity: 1;
+  }
+
+  .strengths-row:hover::after {
+    transform: scaleX(1);
+  }
+
+  .strengths-idx {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--pixel-cyan);
+    opacity: 0.85;
+    transition: opacity var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .strengths-row:hover .strengths-idx {
+    opacity: 1;
+  }
+
+  .strengths-verb {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: clamp(2.35rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--fg-on-dark);
+    transition:
+      color var(--dur-fast) var(--ease-out-expo),
+      transform 380ms var(--ease-out-expo),
+      text-shadow 380ms var(--ease-out-expo);
+  }
+
+  .strengths-row:hover .strengths-verb {
+    color: var(--pixel-cyan);
+    transform: translateX(10px);
+    text-shadow: 0 0 28px rgba(23, 206, 201, 0.32);
+  }
+
+  .strengths-detail-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .strengths-detail {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 1.45vw, 1.32rem);
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(247, 245, 250, 0.84);
+    max-width: 34ch;
+    transition: color var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .strengths-row:hover .strengths-detail {
+    color: #ffffff;
+  }
+
+  .strengths-arrow {
+    flex: 0 0 auto;
+    width: 2.65rem;
+    height: 2.65rem;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(247, 245, 250, 0.24);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--fg-on-dark);
+    transition:
+      color var(--dur-fast) var(--ease-out-expo),
+      border-color var(--dur-fast) var(--ease-out-expo),
+      background-color var(--dur-fast) var(--ease-out-expo),
+      box-shadow var(--dur-fast) var(--ease-out-expo),
+      transform 380ms var(--ease-out-expo);
+  }
+
+  .strengths-row:hover .strengths-arrow {
+    color: var(--pixel-cyan-ink);
+    border-color: var(--pixel-cyan);
+    background-color: var(--pixel-cyan);
+    box-shadow: 0 0 22px rgba(23, 206, 201, 0.5);
+    transform: translate(3px, -3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strengths-aurora {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .strengths-row {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.45rem 1rem;
+    }
+
+    .strengths-detail-wrap {
+      grid-column: 2;
+    }
+
+    .strengths-row:hover .strengths-verb {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .strengths-arrow {
+      display: none;
+    }
+  }
+</style>

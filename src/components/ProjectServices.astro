@@ -1,0 +1,500 @@
+---
+import type { Locale } from '../i18n/translations';
+import { translations, whatsappUrl } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = translations[locale].projectServices;
+
+const icons: Record<string, string[]> = {
+  consultoria: [
+    'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+    'M8 10h8',
+    'M8 14h5',
+  ],
+  'identidad-basica': [
+    'M12 3l2.4 5.1 5.6.8-4 4 .9 5.6L12 15.8 7.1 18.5 8 12.9l-4-4 5.6-.8L12 3z',
+  ],
+  'branding-profesional': [
+    'M12 3l9 5-9 5-9-5 9-5z',
+    'M3 13l9 5 9-5',
+    'M3 17.5l9 4.5 9-4.5',
+  ],
+  'branding-corporativo': [
+    'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z',
+    'M7 7h.01',
+  ],
+  'web-comercial': [
+    'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z',
+    'M3 9h18',
+    'M9 9v12',
+  ],
+  'web-corporativa': [
+    'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z',
+    'M3 10h18',
+    'M8 14h4',
+    'M8 17h8',
+  ],
+  'video-ia': [
+    'M9.5 7.5l7 4.5-7 4.5V7.5z',
+    'M18.5 3.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6.6-1.9z',
+  ],
+  'video-corporativo': [
+    'M23 7l-6 5 6 5V7z',
+    'M3 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z',
+  ],
+  'campana-creativa': [
+    'M3 11l14-6v14L3 13v-2z',
+    'M11.6 16.8a3 3 0 1 1-5.8-1.6',
+  ],
+  'editorial-pop': [
+    'M4 5a2 2 0 0 1 2-2h6v18H6a2 2 0 0 1-2-2V5z',
+    'M20 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2V5z',
+    'M8 8h2',
+    'M14 8h2',
+  ],
+  'inv-estatica': [
+    'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+    'M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+    'M21 15l-5-5L5 21',
+  ],
+  'inv-animada': [
+    'M8 5.5l10 6.5-10 6.5V5.5z',
+  ],
+  'inv-impresa': [
+    'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+    'M22 7l-10 6.5L2 7',
+  ],
+  'inv-paquete': [
+    'M12 3l9 5-9 5-9-5 9-5z',
+    'M3 13l9 5 9-5',
+    'M3 17.5l9 4.5 9-4.5',
+  ],
+};
+---
+
+<section class="project-services surface-dark diag-top-dark" id="project-services">
+  <div class="bd-layer" aria-hidden="true">
+    <div class="ps-aurora ps-aurora-violet"></div>
+    <div class="ps-aurora ps-aurora-cyan"></div>
+    <div class="ps-aurora ps-aurora-inv"></div>
+    <div class="ps-texture"></div>
+    <div class="ps-dots"></div>
+    <div class="ps-rings"></div>
+    <div class="bd-grain"></div>
+  </div>
+
+  <div class="container">
+    <header class="ps-header">
+      <div class="ps-eyebrow">
+        <span class="ps-eyebrow-num tabular">{t.index}</span>
+        <span>{t.eyebrow}</span>
+      </div>
+      <h2 class="display-lg ps-title" data-lines>
+        <span class="line-mask">
+          <span class="line-reveal">
+            <span class="w-strong">{t.titleLead}</span>{' '}
+            <span class="w-thin-italic c-muted-dark">{t.titleLight}</span><span class="ps-dot" aria-hidden="true"></span>
+          </span>
+        </span>
+      </h2>
+    </header>
+
+    <ul class="ps-grid" data-stagger>
+      {t.items.map((item) => (
+        <li class="ps-cell" data-stagger-item>
+          <a
+            href={whatsappUrl(locale, 'services', item.title)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ps-card"
+          >
+            <span class="ps-icon" aria-hidden="true">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                {(icons[item.id] ?? []).map((d) => (
+                  <path d={d} />
+                ))}
+              </svg>
+            </span>
+            <span class="ps-label">{item.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="ps-note">{t.note}</p>
+
+    <div class="ps-invitations">
+      <header class="ps-inv-header">
+        <h3 class="ps-inv-title">
+          <span class="w-strong">{t.invitationsTitleLead}</span>{' '}
+          <span class="w-thin-italic c-muted-dark">{t.invitationsTitleLight}</span>
+        </h3>
+        <p class="ps-inv-sub">{t.invitationsSubtitle}</p>
+      </header>
+
+      <ul class="ps-inv-grid" data-stagger>
+        {t.invitations.map((item) => (
+          <li class="ps-cell" data-stagger-item>
+            <a
+              href={whatsappUrl(locale, 'services', item.title)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ps-card ps-card-wide"
+            >
+              <span class="ps-icon" aria-hidden="true">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  {(icons[item.id] ?? []).map((d) => (
+                    <path d={d} />
+                  ))}
+                </svg>
+              </span>
+              <span class="ps-label">{item.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .project-services {
+    background: linear-gradient(165deg, #100718 0%, #09080f 48%, #071014 100%);
+    padding-top: calc(clamp(4.5rem, 8vw, 6.75rem) + 2vw);
+    padding-bottom: clamp(4.75rem, 8.5vw, 7rem);
+  }
+
+  .ps-aurora {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(12px);
+    will-change: transform;
+  }
+
+  .ps-aurora-violet {
+    width: 56vmax;
+    height: 50vmax;
+    top: -18vmax;
+    left: -14vmax;
+    background: radial-gradient(
+      circle,
+      rgba(139, 61, 255, 0.32) 0%,
+      rgba(92, 22, 144, 0.16) 44%,
+      transparent 72%
+    );
+    animation: ps-drift-a 18s ease-in-out infinite alternate;
+  }
+
+  .ps-aurora-cyan {
+    width: 48vmax;
+    height: 44vmax;
+    top: 8%;
+    right: -14vmax;
+    background: radial-gradient(
+      circle,
+      rgba(23, 206, 201, 0.22) 0%,
+      rgba(23, 206, 201, 0.07) 44%,
+      transparent 74%
+    );
+    animation: ps-drift-b 21s ease-in-out infinite alternate;
+  }
+
+  .ps-aurora-inv {
+    width: 52vmax;
+    height: 36vmax;
+    bottom: -16vmax;
+    left: 26%;
+    background: radial-gradient(
+      ellipse,
+      rgba(92, 22, 144, 0.3) 0%,
+      rgba(23, 206, 201, 0.12) 48%,
+      transparent 74%
+    );
+    animation: ps-drift-a 24s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes ps-drift-a {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      transform: translate(28px, 22px) scale(1.08);
+    }
+  }
+
+  @keyframes ps-drift-b {
+    0% {
+      transform: translate(0, 0) scale(1.02);
+    }
+    100% {
+      transform: translate(-32px, -20px) scale(1.1);
+    }
+  }
+
+  .ps-texture {
+    position: absolute;
+    inset: 0;
+    opacity: 0.28;
+    background-image: repeating-linear-gradient(
+      -52deg,
+      rgba(247, 245, 250, 0.045) 0 1px,
+      transparent 1px 10px
+    );
+  }
+
+  .ps-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(23, 206, 201, 0.2) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 84% 72% at 50% 42%, #000 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 42%, #000 10%, transparent 78%);
+    opacity: 0.42;
+  }
+
+  .ps-rings {
+    position: absolute;
+    width: 64vmax;
+    height: 64vmax;
+    top: -24vmax;
+    right: -18vmax;
+    border-radius: 9999px;
+    background-image: repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(23, 206, 201, 0.14) 0 1px,
+      transparent 1px 44px
+    );
+    mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+  }
+
+  .ps-header {
+    display: grid;
+    gap: 1.15rem;
+    margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  }
+
+  .ps-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-on-dark-subtle);
+  }
+
+  .ps-eyebrow-num {
+    color: var(--pixel-cyan);
+    letter-spacing: 0.14em;
+  }
+
+  .ps-title {
+    color: var(--fg-on-dark);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .ps-dot {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.08em;
+    vertical-align: baseline;
+    border-radius: 0.03em;
+    background-color: var(--pixel-cyan);
+  }
+
+  .ps-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.35vw, 1.15rem);
+  }
+
+  .ps-cell {
+    display: flex;
+  }
+
+  .ps-card {
+    width: 100%;
+    min-height: 6.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.25rem 1.3rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(247, 245, 250, 0.13);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(16, 13, 22, 0.62) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-decoration: none;
+    color: var(--fg-on-dark);
+    transition:
+      border-color var(--dur-fast) var(--ease-out-expo),
+      background-color var(--dur-fast) var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo),
+      box-shadow var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .ps-card:hover {
+    border-color: rgba(23, 206, 201, 0.45);
+    background: linear-gradient(
+      145deg,
+      rgba(92, 22, 144, 0.22) 0%,
+      rgba(23, 206, 201, 0.08) 100%
+    );
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -18px rgba(23, 206, 201, 0.35);
+  }
+
+  .ps-icon {
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(23, 206, 201, 0.22);
+    background: rgba(23, 206, 201, 0.06);
+    color: var(--pixel-cyan);
+    transition:
+      background-color var(--dur-fast) var(--ease-out-expo),
+      border-color var(--dur-fast) var(--ease-out-expo),
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .ps-card:hover .ps-icon {
+    background: rgba(23, 206, 201, 0.14);
+    border-color: rgba(23, 206, 201, 0.52);
+    transform: scale(1.06);
+  }
+
+  .ps-label {
+    font-family: var(--font-display);
+    font-size: clamp(0.86rem, 0.95vw, 0.95rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--fg-on-dark);
+  }
+
+  .ps-note {
+    margin-top: clamp(1.75rem, 3vw, 2.35rem);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--fg-on-dark-subtle);
+  }
+
+  .ps-invitations {
+    margin-top: clamp(3.5rem, 6vw, 5.25rem);
+    padding-top: clamp(3rem, 5vw, 4.25rem);
+    border-top: 1px solid rgba(247, 245, 250, 0.1);
+  }
+
+  .ps-inv-header {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .ps-inv-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.6vw, 3.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--fg-on-dark);
+  }
+
+  .ps-inv-sub {
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    color: var(--fg-on-dark-muted);
+    max-width: 58ch;
+  }
+
+  .ps-inv-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.35vw, 1.15rem);
+  }
+
+  .ps-card-wide {
+    min-height: 5.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ps-aurora {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .ps-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ps-inv-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ps-card {
+      min-height: 5.5rem;
+      padding: 1rem 1.05rem;
+      gap: 0.8rem;
+    }
+
+    .ps-icon {
+      flex: 0 0 2.45rem;
+      width: 2.45rem;
+      height: 2.45rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
