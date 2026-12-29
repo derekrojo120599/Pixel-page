@@ -45,6 +45,10 @@ const marqueeItems =
 </div>
 
 <section class="services surface-light" id="services">
+  <div class="bd-layer services-backdrop" aria-hidden="true">
+    <div class="services-mesh"></div>
+    <div class="services-dots"></div>
+  </div>
   <div class="container services-grid">
     <div class="services-aside">
       <h2 class="display-lg section-heading" data-lines>
@@ -177,7 +181,27 @@ const marqueeItems =
   }
 
   .services {
+    background: linear-gradient(155deg, #f9f7fc 0%, #f2eef8 54%, #f2f9f9 100%);
     padding-block: clamp(3.25rem, 6vw, 5rem);
+  }
+
+  .services-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 52% 48% at 6% 14%, rgba(92, 22, 144, 0.14) 0%, rgba(92, 22, 144, 0.04) 44%, transparent 72%),
+      radial-gradient(ellipse 48% 46% at 94% 82%, rgba(23, 206, 201, 0.18) 0%, rgba(23, 206, 201, 0.05) 45%, transparent 74%),
+      radial-gradient(ellipse 36% 36% at 54% 44%, rgba(23, 206, 201, 0.07) 0%, transparent 70%);
+  }
+
+  .services-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(60, 11, 95, 0.14) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 75% 75% at 72% 48%, #000 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 48%, #000 10%, transparent 78%);
+    opacity: 0.55;
   }
 
   .services-grid {

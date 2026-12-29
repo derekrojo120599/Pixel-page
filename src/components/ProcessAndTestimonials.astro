@@ -12,6 +12,11 @@ const stars = [0, 1, 2, 3, 4];
 ---
 
 <section class="process surface-light" id="process">
+  <div class="bd-layer process-backdrop" aria-hidden="true">
+    <div class="process-mesh"></div>
+    <div class="process-rings"></div>
+    <div class="process-dots"></div>
+  </div>
   <div class="container">
     <div class="process-top">
       <div class="process-header">
@@ -95,8 +100,43 @@ const stars = [0, 1, 2, 3, 4];
 
 <style>
   .process {
+    background: linear-gradient(158deg, #f6f3fa 0%, #f8fafb 48%, #edf7f7 100%);
     padding-top: clamp(3.75rem, 6vw, 5.25rem);
     padding-bottom: clamp(4rem, 6.5vw, 5.5rem);
+  }
+
+  .process-mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 48% 46% at 92% 14%, rgba(92, 22, 144, 0.14) 0%, rgba(92, 22, 144, 0.04) 45%, transparent 74%),
+      radial-gradient(ellipse 52% 48% at 8% 84%, rgba(23, 206, 201, 0.19) 0%, rgba(23, 206, 201, 0.05) 44%, transparent 72%);
+  }
+
+  .process-rings {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    top: -22vmax;
+    left: -18vmax;
+    border-radius: 9999px;
+    background-image: repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(60, 11, 95, 0.065) 0 1px,
+      transparent 1px 40px
+    );
+    mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+  }
+
+  .process-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(23, 206, 201, 0.22) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 72% 68% at 74% 72%, #000 10%, transparent 76%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 68% at 74% 72%, #000 10%, transparent 76%);
+    opacity: 0.6;
   }
 
   .process-top {
