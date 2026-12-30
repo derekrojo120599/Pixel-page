@@ -58,12 +58,11 @@ if (!prefersReducedMotion) {
     if (heroLines.length) {
       gsap.fromTo(
         heroLines,
-        { yPercent: 112, rotate: 2.4, opacity: 0 },
+        { x: -40, opacity: 0 },
         {
-          yPercent: 0,
-          rotate: 0,
+          x: 0,
           opacity: 1,
-          duration: 1.05,
+          duration: 1.0,
           stagger: 0.1,
           ease: 'power4.out',
           clearProps: 'transform',
@@ -73,13 +72,13 @@ if (!prefersReducedMotion) {
     if (heroFadeEls.length) {
       gsap.fromTo(
         heroFadeEls,
-        { y: 24, opacity: 0 },
+        { x: -28, opacity: 0 },
         {
-          y: 0,
+          x: 0,
           opacity: 1,
           duration: 0.9,
-          stagger: 0.1,
-          delay: 0.25,
+          stagger: 0.08,
+          delay: 0.15,
           ease: 'power3.out',
           clearProps: 'transform',
         }
